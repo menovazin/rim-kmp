@@ -1,71 +1,73 @@
 package com.rim.droid.presentation.settings
 
-import com.google.common.truth.Truth.assertThat
 import com.rim.droid.domain.entity.ThemeType
 import com.rim.droid.domain.repository.ThemeRepository
-import org.junit.Before
-import org.junit.Test
-import org.mockito.kotlin.mock
-import org.mockito.kotlin.verify
-import org.mockito.kotlin.whenever
+import dev.mokkery.MockMode.autoUnit
+import dev.mokkery.answering.returns
+import dev.mokkery.every
+import dev.mokkery.mock
+import dev.mokkery.verify
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class SettingsStateTest {
 
     private lateinit var repository: ThemeRepository
     private lateinit var state: SettingsState
 
-    @Before
+    @BeforeTest
     fun setUp() {
-        repository = mock()
+        repository = mock(autoUnit)
     }
 
     @Test
     fun `initial value from repository`() {
-        whenever(repository.getTheme()).thenReturn(ThemeType.DARK)
+        every { repository.getTheme() } returns ThemeType.DARK
         state = SettingsState(repository)
-        assertThat(state.themeType.value).isEqualTo(ThemeType.DARK)
+        assertEquals(ThemeType.DARK, state.themeType.value)
     }
 
     @Test
     fun `initial value defaults to system when repository returns system`() {
-        whenever(repository.getTheme()).thenReturn(ThemeType.SYSTEM)
+        every { repository.getTheme() } returns ThemeType.SYSTEM
         state = SettingsState(repository)
-        assertThat(state.themeType.value).isEqualTo(ThemeType.SYSTEM)
+        assertEquals(ThemeType.SYSTEM, state.themeType.value)
     }
 
     @Test
     fun `toggleTheme dark to light`() {
-        whenever(repository.getTheme()).thenReturn(ThemeType.DARK)
+        every { repository.getTheme() } returns ThemeType.DARK
         state = SettingsState(repository)
         state.toggleTheme()
-        assertThat(state.themeType.value).isEqualTo(ThemeType.LIGHT)
-        verify(repository).setTheme(ThemeType.LIGHT)
+        assertEquals(ThemeType.LIGHT, state.themeType.value)
+        verify { repository.setTheme(ThemeType.LIGHT) }
     }
 
     @Test
     fun `toggleTheme light to dark`() {
-        whenever(repository.getTheme()).thenReturn(ThemeType.LIGHT)
+        every { repository.getTheme() } returns ThemeType.LIGHT
         state = SettingsState(repository)
         state.toggleTheme()
-        assertThat(state.themeType.value).isEqualTo(ThemeType.DARK)
-        verify(repository).setTheme(ThemeType.DARK)
+        assertEquals(ThemeType.DARK, state.themeType.value)
+        verify { repository.setTheme(ThemeType.DARK) }
     }
 
     @Test
     fun `toggleTheme system to dark`() {
-        whenever(repository.getTheme()).thenReturn(ThemeType.SYSTEM)
+        every { repository.getTheme() } returns ThemeType.SYSTEM
         state = SettingsState(repository)
         state.toggleTheme()
-        assertThat(state.themeType.value).isEqualTo(ThemeType.DARK)
-        verify(repository).setTheme(ThemeType.DARK)
+        assertEquals(ThemeType.DARK, state.themeType.value)
+        verify { repository.setTheme(ThemeType.DARK) }
     }
 
     @Test
     fun `setTheme persists`() {
-        whenever(repository.getTheme()).thenReturn(ThemeType.SYSTEM)
+        every { repository.getTheme() } returns ThemeType.SYSTEM
         state = SettingsState(repository)
         state.setTheme(ThemeType.LIGHT)
-        assertThat(state.themeType.value).isEqualTo(ThemeType.LIGHT)
-        verify(repository).setTheme(ThemeType.LIGHT)
+        assertEquals(ThemeType.LIGHT, state.themeType.value)
+        verify { repository.setTheme(ThemeType.LIGHT) }
     }
 }

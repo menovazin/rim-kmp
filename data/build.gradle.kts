@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.serialization)
+    alias(libs.plugins.mokkery)
 }
 
 android {
@@ -55,6 +56,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
 
     testImplementation(project(":core-test"))
+    testImplementation(kotlin("test"))
     testImplementation(libs.koin.test)
     testImplementation(libs.multiplatform.settings.test)
 }

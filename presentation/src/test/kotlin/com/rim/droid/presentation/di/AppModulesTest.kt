@@ -3,7 +3,7 @@ package com.rim.droid.presentation.di
 import android.content.Context
 import androidx.lifecycle.ViewModelStoreOwner
 import io.ktor.client.HttpClientConfig
-import org.junit.Test
+import kotlin.test.Test
 import org.koin.test.verify.verify
 
 class AppModulesTest {

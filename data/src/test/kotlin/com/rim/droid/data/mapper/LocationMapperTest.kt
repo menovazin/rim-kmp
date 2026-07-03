@@ -1,8 +1,8 @@
 package com.rim.droid.data.mapper
 
-import com.google.common.truth.Truth.assertThat
 import com.rim.droid.data.dto.LocationDto
-import org.junit.Test
+import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class LocationMapperTest {
 
@@ -19,10 +19,10 @@ class LocationMapperTest {
             ),
         )
         val domain = dto.toDomain()
-        assertThat(domain.id).isEqualTo(1)
-        assertThat(domain.name).isEqualTo("Earth")
-        assertThat(domain.type).isEqualTo("Planet")
-        assertThat(domain.dimension).isEqualTo("Dimension C-137")
-        assertThat(domain.residentIds).containsExactly(1, 2)
+        assertEquals(1, domain.id)
+        assertEquals("Earth", domain.name)
+        assertEquals("Planet", domain.type)
+        assertEquals("Dimension C-137", domain.dimension)
+        assertEquals(listOf(1, 2), domain.residentIds)
     }
 }

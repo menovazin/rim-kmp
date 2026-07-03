@@ -1,6 +1,22 @@
 plugins {
+    alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.mokkery)
+}
+
+kotlin {
+    androidTarget()
+    jvm()
+
+    sourceSets {
+        commonMain.dependencies {
+            api(kotlin("test"))
+            api(libs.mokkery)
+            api(libs.turbine)
+            api(libs.kotlinx.coroutines.test)
+            api(libs.paging.common.test)
+        }
+    }
 }
 
 android {
@@ -19,17 +35,6 @@ android {
     }
 }
 
-kotlin {
-    jvmToolchain(libs.versions.jdk.get().toInt())
-}
-
-dependencies {
-    api(libs.junit)
-    api(libs.mockito.kotlin)
-    api(libs.mockito.inline)
-    api(libs.core.testing)
-    api(libs.turbine)
-    api(libs.truth)
-    api(libs.kotlinx.coroutines.test)
-    api(libs.paging.common.test)
+mokkery {
+    rule.set(dev.mokkery.gradle.ApplicationRule.All)
 }

@@ -1,8 +1,10 @@
 package com.rim.droid.data.dto
 
-import com.google.common.truth.Truth.assertThat
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.serialization.json.Json
-import org.junit.Test
 
 class ApiJsonDeserializationTest {
 
@@ -15,55 +17,55 @@ class ApiJsonDeserializationTest {
     fun `character page fixture deserializes with correct field mapping`() {
         val response = decodeResource<PagedResponseDto<CharacterDto>>("characters_page_1.json")
 
-        assertThat(response.info.count).isEqualTo(826)
-        assertThat(response.info.pages).isEqualTo(42)
-        assertThat(response.info.next).contains("?page=2")
-        assertThat(response.info.prev).isNull()
-        assertThat(response.results).isNotEmpty()
+        assertEquals(826, response.info.count)
+        assertEquals(42, response.info.pages)
+        assertTrue("?page=2" in response.info.next.orEmpty())
+        assertNull(response.info.prev)
+        assertTrue(response.results.isNotEmpty())
 
         val first = response.results.first()
-        assertThat(first.id).isEqualTo(1)
-        assertThat(first.name).isEqualTo("Rick Sanchez")
-        assertThat(first.status).isEqualTo("Alive")
-        assertThat(first.species).isEqualTo("Human")
-        assertThat(first.type).isEmpty()
-        assertThat(first.gender).isEqualTo("Male")
-        assertThat(first.image).contains("avatar/1.jpeg")
-        assertThat(first.origin.name).isEqualTo("Earth (C-137)")
-        assertThat(first.origin.url).contains("/location/1")
-        assertThat(first.location.name).isEqualTo("Citadel of Ricks")
-        assertThat(first.location.url).contains("/location/3")
-        assertThat(first.episode).contains("https://rickandmortyapi.com/api/episode/1")
+        assertEquals(1, first.id)
+        assertEquals("Rick Sanchez", first.name)
+        assertEquals("Alive", first.status)
+        assertEquals("Human", first.species)
+        assertTrue(first.type.isEmpty())
+        assertEquals("Male", first.gender)
+        assertTrue("avatar/1.jpeg" in first.image)
+        assertEquals("Earth (C-137)", first.origin.name)
+        assertTrue("/location/1" in first.origin.url)
+        assertEquals("Citadel of Ricks", first.location.name)
+        assertTrue("/location/3" in first.location.url)
+        assertTrue("https://rickandmortyapi.com/api/episode/1" in first.episode)
     }
 
     @Test
     fun `episode page fixture deserializes air_date to airDate`() {
         val response = decodeResource<PagedResponseDto<EpisodeDto>>("episodes_page_1.json")
 
-        assertThat(response.info.count).isGreaterThan(0)
-        assertThat(response.results).isNotEmpty()
+        assertTrue(response.info.count > 0)
+        assertTrue(response.results.isNotEmpty())
 
         val first = response.results.first()
-        assertThat(first.id).isEqualTo(1)
-        assertThat(first.name).isEqualTo("Pilot")
-        assertThat(first.airDate).isEqualTo("December 2, 2013")
-        assertThat(first.episode).isEqualTo("S01E01")
-        assertThat(first.characters).contains("https://rickandmortyapi.com/api/character/1")
+        assertEquals(1, first.id)
+        assertEquals("Pilot", first.name)
+        assertEquals("December 2, 2013", first.airDate)
+        assertEquals("S01E01", first.episode)
+        assertTrue("https://rickandmortyapi.com/api/character/1" in first.characters)
     }
 
     @Test
     fun `location page fixture deserializes residents`() {
         val response = decodeResource<PagedResponseDto<LocationDto>>("locations_page_1.json")
 
-        assertThat(response.info.count).isGreaterThan(0)
-        assertThat(response.results).isNotEmpty()
+        assertTrue(response.info.count > 0)
+        assertTrue(response.results.isNotEmpty())
 
         val first = response.results.first()
-        assertThat(first.id).isEqualTo(1)
-        assertThat(first.name).isEqualTo("Earth (C-137)")
-        assertThat(first.type).isEqualTo("Planet")
-        assertThat(first.dimension).isEqualTo("Dimension C-137")
-        assertThat(first.residents).contains("https://rickandmortyapi.com/api/character/38")
+        assertEquals(1, first.id)
+        assertEquals("Earth (C-137)", first.name)
+        assertEquals("Planet", first.type)
+        assertEquals("Dimension C-137", first.dimension)
+        assertTrue("https://rickandmortyapi.com/api/character/38" in first.residents)
     }
 
     @Test
@@ -85,8 +87,8 @@ class ApiJsonDeserializationTest {
         """.trimIndent()
 
         val character = json.decodeFromString(CharacterDto.serializer(), payload)
-        assertThat(character.id).isEqualTo(1)
-        assertThat(character.name).isEqualTo("Test")
+        assertEquals(1, character.id)
+        assertEquals("Test", character.name)
     }
 
     @Test
@@ -106,7 +108,7 @@ class ApiJsonDeserializationTest {
         """.trimIndent()
 
         val character = json.decodeFromString(CharacterDto.serializer(), payload)
-        assertThat(character.type).isEmpty()
+        assertTrue(character.type.isEmpty())
     }
 
     @Test
@@ -121,10 +123,10 @@ class ApiJsonDeserializationTest {
         """.trimIndent()
 
         val info = json.decodeFromString(InfoDto.serializer(), payload)
-        assertThat(info.count).isEqualTo(826)
-        assertThat(info.pages).isEqualTo(42)
-        assertThat(info.next).isNull()
-        assertThat(info.prev).isNull()
+        assertEquals(826, info.count)
+        assertEquals(42, info.pages)
+        assertNull(info.next)
+        assertNull(info.prev)
     }
 
     private inline fun <reified T> decodeResource(fileName: String): T {

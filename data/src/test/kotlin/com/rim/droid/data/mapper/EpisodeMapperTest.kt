@@ -1,8 +1,8 @@
 package com.rim.droid.data.mapper
 
-import com.google.common.truth.Truth.assertThat
 import com.rim.droid.data.dto.EpisodeDto
-import org.junit.Test
+import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class EpisodeMapperTest {
 
@@ -19,9 +19,9 @@ class EpisodeMapperTest {
             ),
         )
         val domain = dto.toDomain()
-        assertThat(domain.id).isEqualTo(1)
-        assertThat(domain.name).isEqualTo("Pilot")
-        assertThat(domain.episodeCode).isEqualTo("S01E01")
-        assertThat(domain.characterIds).containsExactly(1, 2)
+        assertEquals(1, domain.id)
+        assertEquals("Pilot", domain.name)
+        assertEquals("S01E01", domain.episodeCode)
+        assertEquals(listOf(1, 2), domain.characterIds)
     }
 }

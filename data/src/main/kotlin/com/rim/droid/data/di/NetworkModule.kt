@@ -2,6 +2,7 @@ package com.rim.droid.data.di
 
 import com.rim.droid.data.BuildConfig
 import com.rim.droid.data.api.RickAndMortyApi
+import com.rim.droid.data.api.RickAndMortyApiImpl
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.engine.okhttp.OkHttp
@@ -14,7 +15,6 @@ import io.ktor.client.plugins.logging.Logging
 import io.ktor.http.takeFrom
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
-import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
 import java.util.concurrent.TimeUnit
 
@@ -66,5 +66,5 @@ val networkModule = module {
         }
     }
 
-    singleOf(::RickAndMortyApi)
+    single<RickAndMortyApi> { RickAndMortyApiImpl(get()) }
 }

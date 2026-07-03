@@ -1,6 +1,5 @@
 package com.rim.droid.data.api
 
-import com.google.common.truth.Truth.assertThat
 import com.rim.droid.data.dto.CharacterDto
 import com.rim.droid.data.dto.PagedResponseDto
 import io.ktor.client.HttpClient
@@ -15,9 +14,11 @@ import io.ktor.http.HttpMethod
 import io.ktor.http.headersOf
 import io.ktor.http.takeFrom
 import io.ktor.serialization.kotlinx.json.json
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
-import org.junit.Test
 
 class RickAndMortyApiTest {
 
@@ -34,7 +35,7 @@ class RickAndMortyApiTest {
         responseBody = readResource("characters_page_1.json"),
     ) { api ->
         val response = api.getCharacters(page = 2)
-        assertThat(response.results).isNotEmpty()
+        assertTrue(response.results.isNotEmpty())
     }
 
     @Test
@@ -43,8 +44,8 @@ class RickAndMortyApiTest {
         responseBody = readResource("character_42.json"),
     ) { api ->
         val character = api.getCharacter(id = 42)
-        assertThat(character.id).isEqualTo(42)
-        assertThat(character.name).isEqualTo("Mr. Meeseeks")
+        assertEquals(42, character.id)
+        assertEquals("Mr. Meeseeks", character.name)
     }
 
     @Test
@@ -53,7 +54,7 @@ class RickAndMortyApiTest {
         responseBody = readResource("episodes_page_1.json"),
     ) { api ->
         val response = api.getEpisodes(page = 1)
-        assertThat(response.results).isNotEmpty()
+        assertTrue(response.results.isNotEmpty())
     }
 
     @Test
@@ -62,7 +63,7 @@ class RickAndMortyApiTest {
         responseBody = readResource("episode_10.json"),
     ) { api ->
         val episode = api.getEpisode(id = 10)
-        assertThat(episode.id).isEqualTo(10)
+        assertEquals(10, episode.id)
     }
 
     @Test
@@ -71,7 +72,7 @@ class RickAndMortyApiTest {
         responseBody = readResource("locations_page_1.json"),
     ) { api ->
         val response = api.getLocations(page = 5)
-        assertThat(response.results).isNotEmpty()
+        assertTrue(response.results.isNotEmpty())
     }
 
     @Test
@@ -80,7 +81,7 @@ class RickAndMortyApiTest {
         responseBody = readResource("location_3.json"),
     ) { api ->
         val location = api.getLocation(id = 3)
-        assertThat(location.id).isEqualTo(3)
+        assertEquals(3, location.id)
     }
 
     @Test
@@ -90,10 +91,10 @@ class RickAndMortyApiTest {
     ) { api ->
         val response: PagedResponseDto<CharacterDto> = api.getCharacters(page = 1)
 
-        assertThat(response.info.count).isEqualTo(826)
-        assertThat(response.info.pages).isEqualTo(42)
-        assertThat(response.results.first().id).isEqualTo(1)
-        assertThat(response.results.first().name).isEqualTo("Rick Sanchez")
+        assertEquals(826, response.info.count)
+        assertEquals(42, response.info.pages)
+        assertEquals(1, response.results.first().id)
+        assertEquals("Rick Sanchez", response.results.first().name)
     }
 
     private fun runWithMockEngine(
@@ -127,10 +128,10 @@ class RickAndMortyApiTest {
             }
         }
 
-        block(RickAndMortyApi(client))
+        block(RickAndMortyApiImpl(client))
 
-        assertThat(capturedRequests).hasSize(1)
-        assertThat(capturedRequests.first().method).isEqualTo(HttpMethod.Get)
+        assertEquals(1, capturedRequests.size)
+        assertEquals(HttpMethod.Get, capturedRequests.first().method)
     }
 
     private fun readResource(fileName: String): String {

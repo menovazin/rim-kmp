@@ -1,9 +1,10 @@
 package com.rim.droid.data.mapper
 
-import com.google.common.truth.Truth.assertThat
 import com.rim.droid.data.dto.CharacterDto
 import com.rim.droid.data.dto.NamedRefDto
-import org.junit.Test
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 class CharacterMapperTest {
 
@@ -25,16 +26,16 @@ class CharacterMapperTest {
             ),
         )
         val domain = dto.toDomain()
-        assertThat(domain.id).isEqualTo(1)
-        assertThat(domain.name).isEqualTo("Rick Sanchez")
-        assertThat(domain.origin).isEqualTo("Earth")
-        assertThat(domain.location).isEqualTo("Citadel of Ricks")
-        assertThat(domain.episodeIds).containsExactly(1, 2)
+        assertEquals(1, domain.id)
+        assertEquals("Rick Sanchez", domain.name)
+        assertEquals("Earth", domain.origin)
+        assertEquals("Citadel of Ricks", domain.location)
+        assertEquals(listOf(1, 2), domain.episodeIds)
     }
 
     @Test
     fun `toDomain handles empty episode list`() {
         val dto = CharacterDto(id = 2, name = "Test", episode = emptyList())
-        assertThat(dto.toDomain().episodeIds).isEmpty()
+        assertTrue(dto.toDomain().episodeIds.isEmpty())
     }
 }

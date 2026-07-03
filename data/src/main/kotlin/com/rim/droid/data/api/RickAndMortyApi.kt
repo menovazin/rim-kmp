@@ -4,36 +4,18 @@ import com.rim.droid.data.dto.CharacterDto
 import com.rim.droid.data.dto.EpisodeDto
 import com.rim.droid.data.dto.LocationDto
 import com.rim.droid.data.dto.PagedResponseDto
-import io.ktor.client.HttpClient
-import io.ktor.client.call.body
-import io.ktor.client.request.get
-import io.ktor.client.request.parameter
 
-class RickAndMortyApi(
-    private val client: HttpClient,
-) {
+interface RickAndMortyApi {
 
-    suspend fun getCharacters(page: Int): PagedResponseDto<CharacterDto> =
-        client.get("character") {
-            parameter("page", page)
-        }.body()
+    suspend fun getCharacters(page: Int): PagedResponseDto<CharacterDto>
 
-    suspend fun getCharacter(id: Int): CharacterDto =
-        client.get("character/$id").body()
+    suspend fun getCharacter(id: Int): CharacterDto
 
-    suspend fun getEpisodes(page: Int): PagedResponseDto<EpisodeDto> =
-        client.get("episode") {
-            parameter("page", page)
-        }.body()
+    suspend fun getEpisodes(page: Int): PagedResponseDto<EpisodeDto>
 
-    suspend fun getEpisode(id: Int): EpisodeDto =
-        client.get("episode/$id").body()
+    suspend fun getEpisode(id: Int): EpisodeDto
 
-    suspend fun getLocations(page: Int): PagedResponseDto<LocationDto> =
-        client.get("location") {
-            parameter("page", page)
-        }.body()
+    suspend fun getLocations(page: Int): PagedResponseDto<LocationDto>
 
-    suspend fun getLocation(id: Int): LocationDto =
-        client.get("location/$id").body()
+    suspend fun getLocation(id: Int): LocationDto
 }

@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.serialization)
+    alias(libs.plugins.mokkery)
 }
 
 android {
@@ -83,6 +84,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
 
     testImplementation(project(":core-test"))
+    testImplementation(kotlin("test"))
     testImplementation(libs.koin.test)
     testImplementation(libs.ktor.client.core)
 }

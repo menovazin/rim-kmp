@@ -1,16 +1,19 @@
 package com.rim.droid.data.session
 
-import com.google.common.truth.Truth.assertThat
 import com.russhwolf.settings.MapSettings
-import org.junit.Before
-import org.junit.Test
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class SessionRepositoryImplTest {
 
     private lateinit var settings: MapSettings
     private lateinit var repository: SessionRepositoryImpl
 
-    @Before
+    @BeforeTest
     fun setUp() {
         settings = MapSettings()
         repository = SessionRepositoryImpl(settings)
@@ -18,16 +21,16 @@ class SessionRepositoryImplTest {
 
     @Test
     fun `no stored token returns null and hasToken is false`() {
-        assertThat(repository.getToken()).isNull()
-        assertThat(repository.hasToken()).isFalse()
+        assertNull(repository.getToken())
+        assertFalse(repository.hasToken())
     }
 
     @Test
     fun `saveToken stores token and getToken returns it`() {
         repository.saveToken("fake-token")
 
-        assertThat(repository.getToken()).isEqualTo("fake-token")
-        assertThat(repository.hasToken()).isTrue()
+        assertEquals("fake-token", repository.getToken())
+        assertTrue(repository.hasToken())
     }
 
     @Test
@@ -35,7 +38,7 @@ class SessionRepositoryImplTest {
         repository.saveToken("fake-token")
         repository.clear()
 
-        assertThat(repository.getToken()).isNull()
-        assertThat(repository.hasToken()).isFalse()
+        assertNull(repository.getToken())
+        assertFalse(repository.hasToken())
     }
 }

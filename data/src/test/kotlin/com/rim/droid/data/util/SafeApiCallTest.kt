@@ -1,6 +1,5 @@
 package com.rim.droid.data.util
 
-import com.google.common.truth.Truth.assertThat
 import com.rim.droid.domain.util.Result
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
@@ -11,10 +10,12 @@ import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
+import java.io.IOException
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
-import org.junit.Test
-import java.io.IOException
 
 class SafeApiCallTest {
 
@@ -34,8 +35,8 @@ class SafeApiCallTest {
     fun `returns success for successful call`() = runTest {
         val result = safeApiCall { "ok" }
 
-        assertThat(result).isInstanceOf(Result.Success::class.java)
-        assertThat((result as Result.Success).data).isEqualTo("ok")
+        assertIs<Result.Success<String>>(result)
+        assertEquals("ok", result.data)
     }
 
     @Test
@@ -43,8 +44,8 @@ class SafeApiCallTest {
         val cause = IOException("network failure")
         val result = safeApiCall { throw cause }
 
-        assertThat(result).isInstanceOf(Result.Error::class.java)
-        assertThat((result as Result.Error).error).isEqualTo(cause)
+        assertIs<Result.Error>(result)
+        assertEquals(cause, result.error)
     }
 
     @Test
@@ -56,7 +57,7 @@ class SafeApiCallTest {
             client.get("https://example.com/unknown").bodyAsText()
         }
 
-        assertThat(result).isInstanceOf(Result.Error::class.java)
+        assertIs<Result.Error>(result)
     }
 
     @Test
@@ -68,7 +69,7 @@ class SafeApiCallTest {
             client.get("https://example.com/boom").bodyAsText()
         }
 
-        assertThat(result).isInstanceOf(Result.Error::class.java)
+        assertIs<Result.Error>(result)
     }
 
     @Test
@@ -76,8 +77,8 @@ class SafeApiCallTest {
         val cause = IllegalStateException("unexpected")
         val result = safeApiCall { throw cause }
 
-        assertThat(result).isInstanceOf(Result.Error::class.java)
-        assertThat((result as Result.Error).error).isEqualTo(cause)
+        assertIs<Result.Error>(result)
+        assertEquals(cause, result.error)
     }
 
     @Test
@@ -89,7 +90,7 @@ class SafeApiCallTest {
             client.get("https://example.com/ok").bodyAsText()
         }
 
-        assertThat(result).isInstanceOf(Result.Success::class.java)
-        assertThat((result as Result.Success).data).isEqualTo("hello")
+        assertIs<Result.Success<String>>(result)
+        assertEquals("hello", result.data)
     }
 }
