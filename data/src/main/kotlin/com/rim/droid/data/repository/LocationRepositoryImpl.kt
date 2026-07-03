@@ -12,9 +12,8 @@ import com.rim.droid.domain.entity.PagedResult
 import com.rim.droid.domain.repository.LocationRepository
 import com.rim.droid.domain.util.Result
 import kotlinx.coroutines.flow.Flow
-import javax.inject.Inject
 
-class LocationRepositoryImpl @Inject constructor(
+class LocationRepositoryImpl(
     private val api: RickAndMortyApi,
 ) : LocationRepository {
 

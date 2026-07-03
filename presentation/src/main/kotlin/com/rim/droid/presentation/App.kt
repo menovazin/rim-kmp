@@ -1,7 +1,17 @@
 package com.rim.droid.presentation
 
 import android.app.Application
-import dagger.hilt.android.HiltAndroidApp
+import com.rim.droid.presentation.di.appModule
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.startKoin
 
-@HiltAndroidApp
-class RimApp : Application()
+class RimApp : Application() {
+
+    override fun onCreate() {
+        super.onCreate()
+        startKoin {
+            androidContext(this@RimApp)
+            modules(appModule)
+        }
+    }
+}

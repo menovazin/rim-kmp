@@ -2,8 +2,6 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.ksp)
-    alias(libs.plugins.hilt)
     alias(libs.plugins.serialization)
 }
 
@@ -65,7 +63,6 @@ dependencies {
 
     // Navigation
     implementation(libs.navigation.compose)
-    implementation(libs.hilt.navigation.compose)
 
     // Paging
     implementation(libs.paging.runtime)
@@ -74,9 +71,9 @@ dependencies {
     // Coil
     implementation(libs.coil.compose)
 
-    // Hilt
-    implementation(libs.hilt.android)
-    ksp(libs.hilt.compiler)
+    // DI
+    implementation(libs.koin.android)
+    implementation(libs.koin.androidx.compose)
 
     // Coroutines
     implementation(libs.kotlinx.coroutines.android)
@@ -85,4 +82,6 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
 
     testImplementation(project(":core-test"))
+    testImplementation(libs.koin.test)
+    testImplementation(libs.ktor.client.core)
 }

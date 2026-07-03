@@ -5,11 +5,8 @@ import com.rim.droid.domain.repository.ThemeRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
-class SettingsState @Inject constructor(
+class SettingsState(
     private val themeRepository: ThemeRepository,
 ) {
     private val _themeType = MutableStateFlow(themeRepository.getTheme())

@@ -2,8 +2,6 @@ plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.serialization)
-    alias(libs.plugins.ksp)
-    alias(libs.plugins.hilt)
 }
 
 android {
@@ -52,11 +50,11 @@ dependencies {
     implementation(libs.core.ktx)
 
     // DI
-    implementation(libs.hilt.android)
-    ksp(libs.hilt.compiler)
+    implementation(libs.koin.android)
 
     // Coroutines
     implementation(libs.kotlinx.coroutines.android)
 
     testImplementation(project(":core-test"))
+    testImplementation(libs.koin.test)
 }

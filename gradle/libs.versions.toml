@@ -22,6 +22,7 @@ hiltNavigationCompose = "1.2.0"
 
 # DI
 hilt = "2.52"
+koin = "3.5.6"
 
 # Network
 retrofit = "2.11.0"
@@ -77,6 +78,11 @@ hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", ve
 # Hilt
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
 hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
+
+# Koin
+koin-android = { module = "io.insert-koin:koin-android", version.ref = "koin" }
+koin-androidx-compose = { module = "io.insert-koin:koin-androidx-compose", version.ref = "koin" }
+koin-test = { module = "io.insert-koin:koin-test", version.ref = "koin" }
 
 # Ktor / OkHttp
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }

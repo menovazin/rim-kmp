@@ -6,12 +6,9 @@ import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import com.rim.droid.domain.entity.Episode
 import com.rim.droid.domain.usecase.GetEpisodes
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
-import javax.inject.Inject
 
-@HiltViewModel
-class EpisodesViewModel @Inject constructor(
+class EpisodesViewModel(
     getEpisodes: GetEpisodes,
 ) : ViewModel() {
 

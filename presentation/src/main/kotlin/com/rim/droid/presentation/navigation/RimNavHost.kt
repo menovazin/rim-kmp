@@ -3,7 +3,7 @@ package com.rim.droid.presentation.navigation
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -37,7 +37,7 @@ fun RimNavHost(
         popExitTransition = { slideOutHorizontally(targetOffsetX = { it }) },
     ) {
         composable<LoginRoute> {
-            val viewModel = hiltViewModel<LoginViewModel>()
+            val viewModel = koinViewModel<LoginViewModel>()
             LoginScreen(
                 viewModel = viewModel,
                 onLoginSuccess = {

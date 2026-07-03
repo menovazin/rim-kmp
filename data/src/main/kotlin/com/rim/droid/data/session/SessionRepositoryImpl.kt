@@ -5,14 +5,13 @@ import android.content.SharedPreferences
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
 import com.rim.droid.domain.repository.SessionRepository
-import javax.inject.Inject
 
 /**
  * Fake session token persisted in an encrypted shared preferences file.
  *
  * EncryptedSharedPreferences requires API 23+; our minSdk is 26 so this is safe.
  */
-class SessionRepositoryImpl @Inject constructor(
+class SessionRepositoryImpl(
     context: Context,
 ) : SessionRepository {
 

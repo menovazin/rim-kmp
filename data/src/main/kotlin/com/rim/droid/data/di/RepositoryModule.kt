@@ -6,25 +6,13 @@ import com.rim.droid.data.repository.LocationRepositoryImpl
 import com.rim.droid.domain.repository.CharacterRepository
 import com.rim.droid.domain.repository.EpisodeRepository
 import com.rim.droid.domain.repository.LocationRepository
-import dagger.Binds
-import dagger.Module
-import dagger.hilt.InstallIn
-import dagger.hilt.components.SingletonComponent
-import javax.inject.Singleton
+import org.koin.core.module.dsl.bind
+import org.koin.core.module.dsl.singleOf
+import org.koin.dsl.module
 
-@Module
-@InstallIn(SingletonComponent::class)
-abstract class RepositoryModule {
+val repositoryModule = module {
 
-    @Binds
-    @Singleton
-    abstract fun bindCharacterRepository(impl: CharacterRepositoryImpl): CharacterRepository
-
-    @Binds
-    @Singleton
-    abstract fun bindEpisodeRepository(impl: EpisodeRepositoryImpl): EpisodeRepository
-
-    @Binds
-    @Singleton
-    abstract fun bindLocationRepository(impl: LocationRepositoryImpl): LocationRepository
+    singleOf(::CharacterRepositoryImpl) { bind<CharacterRepository>() }
+    singleOf(::EpisodeRepositoryImpl) { bind<EpisodeRepository>() }
+    singleOf(::LocationRepositoryImpl) { bind<LocationRepository>() }
 }

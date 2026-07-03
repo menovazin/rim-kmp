@@ -2,10 +2,6 @@ package com.rim.droid.data.di
 
 import com.rim.droid.data.BuildConfig
 import com.rim.droid.data.api.RickAndMortyApi
-import dagger.Module
-import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.components.SingletonComponent
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.engine.okhttp.OkHttp
@@ -18,59 +14,57 @@ import io.ktor.client.plugins.logging.Logging
 import io.ktor.http.takeFrom
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
+import org.koin.core.module.dsl.singleOf
+import org.koin.dsl.module
 import java.util.concurrent.TimeUnit
-import javax.inject.Singleton
 
-@Module
-@InstallIn(SingletonComponent::class)
-object NetworkModule {
+val networkModule = module {
 
-    @Provides
-    @Singleton
-    fun provideJson(): Json = Json {
-        ignoreUnknownKeys = true
-        isLenient = true
-    }
-
-    @Provides
-    @Singleton
-    fun provideHttpClientEngine(): HttpClientEngine = OkHttp.create {
-        config {
-            connectTimeout(30, TimeUnit.SECONDS)
-            readTimeout(30, TimeUnit.SECONDS)
+    single<Json> {
+        Json {
+            ignoreUnknownKeys = true
+            isLenient = true
         }
     }
 
-    @Provides
-    @Singleton
-    fun provideHttpClient(engine: HttpClientEngine, json: Json): HttpClient = HttpClient(engine) {
-        defaultRequest {
-            url {
-                takeFrom(BuildConfig.BASE_URL)
+    single<HttpClientEngine> {
+        OkHttp.create {
+            config {
+                connectTimeout(30, TimeUnit.SECONDS)
+                readTimeout(30, TimeUnit.SECONDS)
             }
         }
+    }
 
-        install(ContentNegotiation) {
-            json(json)
-        }
-
-        install(Logging) {
-            logger = object : Logger {
-                override fun log(message: String) {
-                    println(message)
+    single<HttpClient> {
+        val engine = get<HttpClientEngine>()
+        val json = get<Json>()
+        HttpClient(engine) {
+            defaultRequest {
+                url {
+                    takeFrom(BuildConfig.BASE_URL)
                 }
             }
-            level = LogLevel.INFO
-        }
 
-        install(HttpTimeout) {
-            requestTimeoutMillis = 30_000
-            connectTimeoutMillis = 30_000
+            install(ContentNegotiation) {
+                json(json)
+            }
+
+            install(Logging) {
+                logger = object : Logger {
+                    override fun log(message: String) {
+                        println(message)
+                    }
+                }
+                level = LogLevel.INFO
+            }
+
+            install(HttpTimeout) {
+                requestTimeoutMillis = 30_000
+                connectTimeoutMillis = 30_000
+            }
         }
     }
 
-    @Provides
-    @Singleton
-    fun provideRickAndMortyApi(client: HttpClient): RickAndMortyApi =
-        RickAndMortyApi(client)
+    singleOf(::RickAndMortyApi)
 }

@@ -12,9 +12,8 @@ import com.rim.droid.domain.entity.PagedResult
 import com.rim.droid.domain.repository.CharacterRepository
 import com.rim.droid.domain.util.Result
 import kotlinx.coroutines.flow.Flow
-import javax.inject.Inject
 
-class CharacterRepositoryImpl @Inject constructor(
+class CharacterRepositoryImpl(
     private val api: RickAndMortyApi,
 ) : CharacterRepository {
 

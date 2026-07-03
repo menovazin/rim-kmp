@@ -14,17 +14,12 @@ import com.rim.droid.domain.repository.SessionRepository
 import com.rim.droid.presentation.navigation.RimNavHost
 import com.rim.droid.presentation.settings.SettingsState
 import com.rim.droid.presentation.theme.RimTheme
-import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
+import org.koin.android.ext.android.inject
 
-@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
-    @Inject
-    lateinit var sessionRepository: SessionRepository
-
-    @Inject
-    lateinit var settingsState: SettingsState
+    private val sessionRepository: SessionRepository by inject()
+    private val settingsState: SettingsState by inject()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.Theme_RIM)
@@ -32,10 +27,12 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val themeType = settingsState.themeType.collectAsState().value
-            val isLight = themeType == ThemeType.LIGHT ||
-                (themeType == ThemeType.SYSTEM &&
-                    resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK !=
-                        Configuration.UI_MODE_NIGHT_YES)
+            val isLight = if (themeType == ThemeType.SYSTEM) {
+                resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK !=
+                    Configuration.UI_MODE_NIGHT_YES
+            } else {
+                themeType == ThemeType.LIGHT
+            }
             SideEffect {
                 WindowCompat.getInsetsController(window, window.decorView)
                     .isAppearanceLightStatusBars = isLight

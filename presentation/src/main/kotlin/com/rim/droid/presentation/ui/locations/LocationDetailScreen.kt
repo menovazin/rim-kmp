@@ -35,7 +35,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -52,6 +51,7 @@ import com.rim.droid.presentation.theme.rimColors
 import com.rim.droid.presentation.ui.common.CharacterAvatarCircle
 import com.rim.droid.presentation.util.locationTypeIcon
 
+@Suppress("LongMethod")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LocationDetailScreen(
@@ -81,7 +81,7 @@ fun LocationDetailScreen(
                 actions = {
                     IconButton(onClick = {}) {
                         Icon(
-                            imageVector = Icons.Default.Menu,
+                            imageVector = Icons.Filled.Menu,
                             contentDescription = null,
                             tint = Color.Transparent,
                         )

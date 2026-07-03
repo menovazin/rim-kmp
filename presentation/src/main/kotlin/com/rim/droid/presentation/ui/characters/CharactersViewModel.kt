@@ -6,12 +6,9 @@ import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import com.rim.droid.domain.entity.Character
 import com.rim.droid.domain.usecase.GetCharacters
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
-import javax.inject.Inject
 
-@HiltViewModel
-class CharactersViewModel @Inject constructor(
+class CharactersViewModel(
     getCharacters: GetCharacters,
 ) : ViewModel() {
 

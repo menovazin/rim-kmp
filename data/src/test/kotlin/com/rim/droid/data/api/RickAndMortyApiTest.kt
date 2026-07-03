@@ -1,6 +1,7 @@
 package com.rim.droid.data.api
 
 import com.google.common.truth.Truth.assertThat
+import com.rim.droid.data.dto.CharacterDto
 import com.rim.droid.data.dto.PagedResponseDto
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine

@@ -53,7 +53,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import com.rim.droid.R
 import com.rim.droid.presentation.theme.RimBaseColors
 import com.rim.droid.presentation.theme.RimTheme
@@ -149,7 +149,7 @@ fun HomeScreen(
             saveableStateHolder.SaveableStateProvider(key = currentSection.name) {
                 when (currentSection) {
                     Section.CHARACTERS -> {
-                        val viewModel = hiltViewModel<CharactersViewModel>()
+                        val viewModel = koinViewModel<CharactersViewModel>()
                         CharactersScreen(
                             viewModel = viewModel,
                             onCharacterClick = onCharacterClick,
@@ -157,7 +157,7 @@ fun HomeScreen(
                         )
                     }
                     Section.EPISODES -> {
-                        val viewModel = hiltViewModel<EpisodesViewModel>()
+                        val viewModel = koinViewModel<EpisodesViewModel>()
                         EpisodesScreen(
                             viewModel = viewModel,
                             onEpisodeClick = onEpisodeClick,
@@ -165,7 +165,7 @@ fun HomeScreen(
                         )
                     }
                     Section.LOCATIONS -> {
-                        val viewModel = hiltViewModel<LocationsViewModel>()
+                        val viewModel = koinViewModel<LocationsViewModel>()
                         LocationsScreen(
                             viewModel = viewModel,
                             onLocationClick = onLocationClick,

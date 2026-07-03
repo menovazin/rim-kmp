@@ -2,17 +2,11 @@ package com.rim.droid.data.di
 
 import com.rim.droid.data.util.DispatchersProviderImpl
 import com.rim.droid.domain.util.DispatchersProvider
-import dagger.Module
-import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.components.SingletonComponent
-import javax.inject.Singleton
+import org.koin.core.module.dsl.bind
+import org.koin.core.module.dsl.singleOf
+import org.koin.dsl.module
 
-@Module
-@InstallIn(SingletonComponent::class)
-object DispatcherModule {
+val dispatcherModule = module {
 
-    @Provides
-    @Singleton
-    fun provideDispatchersProvider(): DispatchersProvider = DispatchersProviderImpl()
+    singleOf(::DispatchersProviderImpl) { bind<DispatchersProvider>() }
 }

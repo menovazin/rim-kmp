@@ -4,9 +4,8 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.rim.droid.domain.entity.ThemeType
 import com.rim.droid.domain.repository.ThemeRepository
-import javax.inject.Inject
 
-class ThemeRepositoryImpl @Inject constructor(
+class ThemeRepositoryImpl(
     context: Context,
 ) : ThemeRepository {
 
