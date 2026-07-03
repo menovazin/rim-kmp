@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">RIM Droid</string>
+    <string name="app_name">RIM KMP</string>
 
     <!-- Drawer sections -->
     <string name="section_characters">Characters</string>

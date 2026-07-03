@@ -6,8 +6,8 @@ def excludeClasses = [
         "*ComposeKt",
         "*_Factory*", "*_Factory\$*",
         // DTO / mappers / di
-        "com.rim.droid.data.dto.*",
-        "com.rim.droid.data.mapper.*",
+        "com.rim.kmp.data.dto.*",
+        "com.rim.kmp.data.mapper.*",
         "*.di.*",
 ]
 

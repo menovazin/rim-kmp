@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "com.rim.droid"
+    namespace = "com.rim.kmp"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "com.rim.droid"
+        applicationId = "com.rim.kmp"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 1
@@ -33,7 +33,7 @@ android {
 }
 
 kotlin {
-    jvmToolchain(libs.versions.jdk.get().toInt())
+    jvmToolchain(21)
 }
 
 dependencies {

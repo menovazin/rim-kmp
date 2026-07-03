@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.rim.droid.data"
+    namespace = "com.rim.kmp.data"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
@@ -23,7 +23,7 @@ android {
 }
 
 kotlin {
-    jvmToolchain(libs.versions.jdk.get().toInt())
+    jvmToolchain(21)
 }
 
 dependencies {

@@ -14,7 +14,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "rim_droid"
+rootProject.name = "rim_kmp"
 
 include(":presentation")
 include(":domain")

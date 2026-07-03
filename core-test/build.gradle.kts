@@ -20,7 +20,7 @@ kotlin {
 }
 
 android {
-    namespace = "com.rim.droid.coretest"
+    namespace = "com.rim.kmp.coretest"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
