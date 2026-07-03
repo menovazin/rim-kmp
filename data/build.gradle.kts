@@ -45,9 +45,8 @@ dependencies {
     // Paging
     implementation(libs.paging.runtime)
 
-    // Secure storage
-    implementation(libs.security.crypto)
-    implementation(libs.core.ktx)
+    // Storage
+    implementation(libs.multiplatform.settings)
 
     // DI
     implementation(libs.koin.android)
@@ -57,4 +56,5 @@ dependencies {
 
     testImplementation(project(":core-test"))
     testImplementation(libs.koin.test)
+    testImplementation(libs.multiplatform.settings.test)
 }

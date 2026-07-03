@@ -1,28 +1,23 @@
 package com.rim.droid.data.theme
 
-import android.content.Context
-import android.content.SharedPreferences
 import com.rim.droid.domain.entity.ThemeType
 import com.rim.droid.domain.repository.ThemeRepository
+import com.russhwolf.settings.Settings
 
 class ThemeRepositoryImpl(
-    context: Context,
+    private val settings: Settings,
 ) : ThemeRepository {
 
-    private val prefs: SharedPreferences =
-        context.getSharedPreferences(FILE_NAME, Context.MODE_PRIVATE)
-
     override fun getTheme(): ThemeType {
-        val raw = prefs.getString(KEY_THEME, null)
+        val raw = settings.getStringOrNull(KEY_THEME)
         return ThemeType.fromString(raw)
     }
 
     override fun setTheme(type: ThemeType) {
-        prefs.edit().putString(KEY_THEME, type.serialize()).apply()
+        settings.putString(KEY_THEME, type.serialize())
     }
 
     private companion object {
-        const val FILE_NAME = "rim_settings"
         const val KEY_THEME = "theme"
     }
 }

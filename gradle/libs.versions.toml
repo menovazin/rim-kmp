@@ -41,6 +41,9 @@ coroutines = "1.8.1"
 # Serialization
 serialization = "1.7.2"
 
+# Storage
+multiplatformSettings = "1.2.0"
+
 # Quality
 detekt = "1.23.7"
 kover = "0.8.3"
@@ -103,6 +106,10 @@ coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coil" }
 
 # Serialization
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+
+# Storage
+multiplatform-settings = { module = "com.russhwolf:multiplatform-settings", version.ref = "multiplatformSettings" }
+multiplatform-settings-test = { module = "com.russhwolf:multiplatform-settings-test", version.ref = "multiplatformSettings" }
 
 # Coroutines
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
