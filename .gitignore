@@ -103,6 +103,10 @@ AGENTS.md
 # Reference materials (not for VCS)
 design-refs/
 arch-refs/
+docs/
+CONTEXT.md
+howto.md
+.scratch/
 
 # VSCode
 .vscode/

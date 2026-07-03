@@ -1,11 +1,13 @@
 package com.rim.droid.data.dto
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class EpisodeDto(
-    @SerializedName("id") val id: Int = 0,
-    @SerializedName("name") val name: String = "",
-    @SerializedName("air_date") val airDate: String = "",
-    @SerializedName("episode") val episode: String = "",
-    @SerializedName("characters") val characters: List<String> = emptyList(),
+    @SerialName("id") val id: Int = 0,
+    @SerialName("name") val name: String = "",
+    @SerialName("air_date") val airDate: String = "",
+    @SerialName("episode") val episode: String = "",
+    @SerialName("characters") val characters: List<String> = emptyList(),
 )

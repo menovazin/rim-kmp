@@ -1,11 +1,13 @@
 package com.rim.droid.data.dto
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class LocationDto(
-    @SerializedName("id") val id: Int = 0,
-    @SerializedName("name") val name: String = "",
-    @SerializedName("type") val type: String = "",
-    @SerializedName("dimension") val dimension: String = "",
-    @SerializedName("residents") val residents: List<String> = emptyList(),
+    @SerialName("id") val id: Int = 0,
+    @SerialName("name") val name: String = "",
+    @SerialName("type") val type: String = "",
+    @SerialName("dimension") val dimension: String = "",
+    @SerialName("residents") val residents: List<String> = emptyList(),
 )

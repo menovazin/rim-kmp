@@ -1,21 +1,24 @@
 package com.rim.droid.data.dto
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class CharacterDto(
-    @SerializedName("id") val id: Int = 0,
-    @SerializedName("name") val name: String = "",
-    @SerializedName("status") val status: String = "",
-    @SerializedName("species") val species: String = "",
-    @SerializedName("type") val type: String = "",
-    @SerializedName("gender") val gender: String = "",
-    @SerializedName("image") val image: String = "",
-    @SerializedName("origin") val origin: NamedRefDto = NamedRefDto(),
-    @SerializedName("location") val location: NamedRefDto = NamedRefDto(),
-    @SerializedName("episode") val episode: List<String> = emptyList(),
+    @SerialName("id") val id: Int = 0,
+    @SerialName("name") val name: String = "",
+    @SerialName("status") val status: String = "",
+    @SerialName("species") val species: String = "",
+    @SerialName("type") val type: String = "",
+    @SerialName("gender") val gender: String = "",
+    @SerialName("image") val image: String = "",
+    @SerialName("origin") val origin: NamedRefDto = NamedRefDto(),
+    @SerialName("location") val location: NamedRefDto = NamedRefDto(),
+    @SerialName("episode") val episode: List<String> = emptyList(),
 )
 
+@Serializable
 data class NamedRefDto(
-    @SerializedName("name") val name: String = "",
-    @SerializedName("url") val url: String = "",
+    @SerialName("name") val name: String = "",
+    @SerialName("url") val url: String = "",
 )
