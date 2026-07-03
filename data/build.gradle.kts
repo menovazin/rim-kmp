@@ -35,11 +35,14 @@ dependencies {
     api(project(":domain"))
 
     // Network
-    implementation(libs.retrofit)
-    implementation(libs.converter.kotlinx.serialization)
     implementation(libs.kotlinx.serialization.json)
-    implementation(libs.okhttp)
-    implementation(libs.logging.interceptor)
+    implementation(libs.ktor.client.core)
+    implementation(libs.ktor.client.okhttp)
+    implementation(libs.ktor.client.logging)
+    implementation(libs.ktor.client.content.negotiation)
+    implementation(libs.ktor.serialization.kotlinx.json)
+
+    testImplementation(libs.ktor.client.mock)
 
     // Paging
     implementation(libs.paging.runtime)
