@@ -19,4 +19,5 @@ rootProject.name = "rim_kmp"
 include(":presentation")
 include(":domain")
 include(":data")
+include(":logic")
 include(":core-test")
