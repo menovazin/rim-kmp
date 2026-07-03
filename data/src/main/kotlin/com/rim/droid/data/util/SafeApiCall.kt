@@ -2,7 +2,7 @@ package com.rim.droid.data.util
 
 import com.rim.droid.domain.util.Result
 import io.ktor.client.plugins.ResponseException
-import java.io.IOException
+import io.ktor.utils.io.errors.IOException
 
 /**
  * Wraps a suspending API call, converting network and HTTP failures into [Result.Error].

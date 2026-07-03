@@ -1,6 +1,5 @@
 package com.rim.droid.data.di
 
-import com.rim.droid.data.BuildConfig
 import com.rim.droid.data.api.RickAndMortyApi
 import com.rim.droid.data.api.RickAndMortyApiImpl
 import io.ktor.client.HttpClient
@@ -15,8 +14,10 @@ import io.ktor.client.plugins.logging.Logging
 import io.ktor.http.takeFrom
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
+import org.koin.core.qualifier.named
 import org.koin.dsl.module
-import java.util.concurrent.TimeUnit
+
+internal const val BASE_URL = "https://rickandmortyapi.com/api/"
 
 val networkModule = module {
 
@@ -28,21 +29,19 @@ val networkModule = module {
     }
 
     single<HttpClientEngine> {
-        OkHttp.create {
-            config {
-                connectTimeout(30, TimeUnit.SECONDS)
-                readTimeout(30, TimeUnit.SECONDS)
-            }
-        }
+        OkHttp.create()
     }
+
+    single(named("baseUrl")) { BASE_URL }
 
     single<HttpClient> {
         val engine = get<HttpClientEngine>()
         val json = get<Json>()
+        val baseUrl = get<String>(named("baseUrl"))
         HttpClient(engine) {
             defaultRequest {
                 url {
-                    takeFrom(BuildConfig.BASE_URL)
+                    takeFrom(baseUrl)
                 }
             }
 
@@ -62,6 +61,7 @@ val networkModule = module {
             install(HttpTimeout) {
                 requestTimeoutMillis = 30_000
                 connectTimeoutMillis = 30_000
+                socketTimeoutMillis = 30_000
             }
         }
     }

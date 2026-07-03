@@ -6,42 +6,51 @@ import androidx.navigation.NavType
 import com.rim.droid.domain.entity.Character
 import com.rim.droid.domain.entity.Episode
 import com.rim.droid.domain.entity.Location
-import kotlinx.serialization.json.Json
 
-private val navJson = Json {
-    ignoreUnknownKeys = true
-    encodeDefaults = true
-}
+// These Android-specific NavType implementations move to androidMain during the source-set migration.
+// The shared serialization logic lives in NavTypeSerializer.
 
 val CharacterNavType = object : NavType<Character>(isNullableAllowed = false) {
-    override fun parseValue(value: String): Character = navJson.decodeFromString<Character>(value)
+    override fun parseValue(value: String): Character =
+        NavTypeSerializer.decode(value, Character.serializer())
+
     override fun serializeAsValue(value: Character): String =
-        Uri.encode(navJson.encodeToString(Character.serializer(), value))
+        Uri.encode(NavTypeSerializer.encode(value, Character.serializer()))
+
     override fun get(bundle: Bundle, key: String): Character? =
-        bundle.getString(key)?.let { navJson.decodeFromString<Character>(it) }
+        bundle.getString(key)?.let { parseValue(it) }
+
     override fun put(bundle: Bundle, key: String, value: Character) {
-        bundle.putString(key, navJson.encodeToString(Character.serializer(), value))
+        bundle.putString(key, serializeAsValue(value))
     }
 }
 
 val EpisodeNavType = object : NavType<Episode>(isNullableAllowed = false) {
-    override fun parseValue(value: String): Episode = navJson.decodeFromString<Episode>(value)
+    override fun parseValue(value: String): Episode =
+        NavTypeSerializer.decode(value, Episode.serializer())
+
     override fun serializeAsValue(value: Episode): String =
-        Uri.encode(navJson.encodeToString(Episode.serializer(), value))
+        Uri.encode(NavTypeSerializer.encode(value, Episode.serializer()))
+
     override fun get(bundle: Bundle, key: String): Episode? =
-        bundle.getString(key)?.let { navJson.decodeFromString<Episode>(it) }
+        bundle.getString(key)?.let { parseValue(it) }
+
     override fun put(bundle: Bundle, key: String, value: Episode) {
-        bundle.putString(key, navJson.encodeToString(Episode.serializer(), value))
+        bundle.putString(key, serializeAsValue(value))
     }
 }
 
 val LocationNavType = object : NavType<Location>(isNullableAllowed = false) {
-    override fun parseValue(value: String): Location = navJson.decodeFromString<Location>(value)
+    override fun parseValue(value: String): Location =
+        NavTypeSerializer.decode(value, Location.serializer())
+
     override fun serializeAsValue(value: Location): String =
-        Uri.encode(navJson.encodeToString(Location.serializer(), value))
+        Uri.encode(NavTypeSerializer.encode(value, Location.serializer()))
+
     override fun get(bundle: Bundle, key: String): Location? =
-        bundle.getString(key)?.let { navJson.decodeFromString<Location>(it) }
+        bundle.getString(key)?.let { parseValue(it) }
+
     override fun put(bundle: Bundle, key: String, value: Location) {
-        bundle.putString(key, navJson.encodeToString(Location.serializer(), value))
+        bundle.putString(key, serializeAsValue(value))
     }
 }

@@ -78,7 +78,7 @@ dependencies {
     implementation(libs.koin.androidx.compose)
 
     // Coroutines
-    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.coroutines.core)
 
     // Serialization (for type-safe navigation routes)
     implementation(libs.kotlinx.serialization.json)

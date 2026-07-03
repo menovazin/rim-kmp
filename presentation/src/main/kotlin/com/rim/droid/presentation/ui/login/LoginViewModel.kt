@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import java.util.UUID
+import kotlin.random.Random
 
 class LoginViewModel(
     private val sessionRepository: SessionRepository,
@@ -23,9 +23,13 @@ class LoginViewModel(
         if (_isSubmitting.value) return
         _isSubmitting.value = true
         viewModelScope.launch {
-            val token = UUID.randomUUID().toString()
+            val token = generateToken()
             sessionRepository.saveToken(token)
             _isLoggedIn.value = true
         }
     }
 }
+
+private fun generateToken(): String =
+    Random.nextBytes(16)
+        .joinToString("") { byte -> "%02x".format(byte) }

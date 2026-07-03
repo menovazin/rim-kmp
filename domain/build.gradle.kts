@@ -28,7 +28,7 @@ kotlin {
 dependencies {
     // Domain references PagingData only (no Android UI framework).
     implementation(libs.paging.common)
-    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.coroutines.core)
 
     // Serialization (for type-safe navigation routes passing domain entities)
     implementation(libs.kotlinx.serialization.json)

@@ -11,7 +11,6 @@ android {
 
     defaultConfig {
         minSdk = libs.versions.minSdk.get().toInt()
-        buildConfigField("String", "BASE_URL", "\"https://rickandmortyapi.com/api/\"")
     }
 
     buildTypes {
@@ -21,9 +20,6 @@ android {
         }
     }
 
-    buildFeatures {
-        buildConfig = true
-    }
 }
 
 kotlin {
@@ -53,7 +49,7 @@ dependencies {
     implementation(libs.koin.android)
 
     // Coroutines
-    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.coroutines.core)
 
     testImplementation(project(":core-test"))
     testImplementation(kotlin("test"))
