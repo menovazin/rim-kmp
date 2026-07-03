@@ -70,6 +70,7 @@ dependencies {
 
     // Coil
     implementation(libs.coil.compose)
+    implementation(libs.coil.network.ktor)
 
     // DI
     implementation(libs.koin.android)

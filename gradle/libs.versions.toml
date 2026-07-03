@@ -33,7 +33,7 @@ ktor = "2.3.12"
 paging = "3.3.2"
 
 # Image loading
-coil = "2.7.0"
+coil = "3.0.4"
 
 # Coroutines
 coroutines = "1.8.1"
@@ -102,7 +102,8 @@ paging-common = { module = "androidx.paging:paging-common", version.ref = "pagin
 paging-compose = { module = "androidx.paging:paging-compose", version.ref = "paging" }
 
 # Coil
-coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coil" }
+coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
+coil-network-ktor = { module = "io.coil-kt.coil3:coil-network-ktor2", version.ref = "coil" }
 
 # Serialization
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
