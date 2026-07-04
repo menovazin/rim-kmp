@@ -99,6 +99,7 @@ skills-lock.json
 .clinerules/
 .github/
 .opencode/
+.agents/
 AGENTS.md
 
 # Reference materials (not for VCS)
