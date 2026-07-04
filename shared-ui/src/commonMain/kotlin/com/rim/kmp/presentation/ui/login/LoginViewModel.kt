@@ -23,9 +23,13 @@ class LoginViewModel(
         if (_isSubmitting.value) return
         _isSubmitting.value = true
         viewModelScope.launch {
-            val token = generateToken()
-            sessionRepository.saveToken(token)
-            _isLoggedIn.value = true
+            try {
+                val token = generateToken()
+                sessionRepository.saveToken(token)
+                _isLoggedIn.value = true
+            } finally {
+                _isSubmitting.value = false
+            }
         }
     }
 }

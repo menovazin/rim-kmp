@@ -36,12 +36,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -85,7 +83,8 @@ fun HomeScreen(
 ) {
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
-    var currentSection by rememberSaveable { mutableStateOf(Section.CHARACTERS) }
+    val viewModel = koinViewModel<HomeViewModel>()
+    val currentSection by viewModel.section.collectAsState()
     val rimColors = MaterialTheme.rimColors
     val saveableStateHolder = rememberSaveableStateHolder()
 
@@ -97,7 +96,7 @@ fun HomeScreen(
                 currentSection = currentSection,
                 onToggleTheme = onToggleTheme,
                 onSectionClick = { section ->
-                    currentSection = section
+                    viewModel.selectSection(section)
                     scope.launch { drawerState.close() }
                 },
                 onLogout = {

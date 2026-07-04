@@ -1,6 +1,7 @@
 package com.rim.kmp.presentation.di
 
 import android.content.Context
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModelStoreOwner
 import io.ktor.client.HttpClientConfig
 import kotlin.test.Test
@@ -14,6 +15,7 @@ class AppModulesTest {
             extraTypes = listOf(
                 Context::class,
                 ViewModelStoreOwner::class,
+                SavedStateHandle::class,
                 HttpClientConfig::class,
             ),
         )
