@@ -14,6 +14,18 @@ kotlin {
     iosSimulatorArm64()
     jvm("desktop")
 
+    // Full framework for the CMP-on-iOS entry point: bundles the shared Compose
+    // UI (+ its :domain/:data deps) and the `MainViewController` bridge. Distinct
+    // from the logic-only `RimLogic` framework produced by `:logic` (ADR 0008).
+    listOf(iosX64(), iosArm64(), iosSimulatorArm64()).forEach { target ->
+        target.binaries.framework {
+            baseName = "RimShared"
+            isStatic = true
+            binaryOption("bundleId", "com.rim.cmp.RimShared")
+            export(project(":domain"))
+        }
+    }
+
     sourceSets {
         commonMain.dependencies {
             api(project(":domain"))

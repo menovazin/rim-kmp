@@ -46,7 +46,7 @@ class HomeViewModelTest {
     @Test
     fun `section is restored from SavedStateHandle`() = runTest(testDispatcher) {
         val savedState = SavedStateHandle()
-        savedState["selected_section"] = Section.LOCATIONS
+        savedState["selected_section"] = Section.LOCATIONS.name
 
         val viewModel = HomeViewModel(savedState)
 

@@ -111,3 +111,14 @@ howto.md
 
 # VSCode
 .vscode/
+
+# Tuist / Xcode generated (iosAppCmp)
+iosAppCmp/Derived/
+iosAppCmp/.xcode-derived/
+iosAppCmp/*.xcodeproj/
+iosAppCmp/*.xcworkspace/
+iosAppCmp/.build/
+iosAppCmp/Tuist/.build/
+iosAppCmp/Tuist/Package.resolved
+**/xcuserdata/
+*.xcuserstate
