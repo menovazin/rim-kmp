@@ -18,7 +18,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -139,7 +139,7 @@ private fun EpisodeCard(
             .clickable(onClick = onClick),
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
@@ -155,6 +155,7 @@ private fun EpisodeCard(
                         style = MaterialTheme.typography.labelSmall.copy(
                             color = rimColors.primary,
                             fontWeight = FontWeight.W700,
+                            lineHeight = 1.sp,
                         ),
                     )
                     Text(
@@ -163,7 +164,7 @@ private fun EpisodeCard(
                             color = rimColors.primary.copy(alpha = 0.6f),
                             fontWeight = FontWeight.W600,
                             fontSize = 10.sp,
-                            letterSpacing = 1.sp,
+                            lineHeight = 1.2.sp,
                         ),
                     )
                 }
@@ -185,7 +186,7 @@ private fun EpisodeCard(
             }
             Spacer(modifier = Modifier.width(8.dp))
             Icon(
-                imageVector = Icons.Filled.KeyboardArrowRight,
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                 contentDescription = null,
                 tint = rimColors.textSecondary,
             )
