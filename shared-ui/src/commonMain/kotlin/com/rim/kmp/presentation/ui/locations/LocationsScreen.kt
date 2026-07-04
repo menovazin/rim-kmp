@@ -119,7 +119,7 @@ fun LocationsScreen(
 }
 
 @Composable
-private fun LocationCard(
+internal fun LocationCard(
     location: Location,
     onClick: () -> Unit,
 ) {
@@ -133,7 +133,7 @@ private fun LocationCard(
             .clickable(onClick = onClick),
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
