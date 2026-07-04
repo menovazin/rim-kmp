@@ -58,16 +58,20 @@ kotlin {
             implementation(libs.koin.android)
         }
 
-        androidUnitTest.dependencies {
-            implementation(libs.koin.test)
-            implementation(libs.ktor.client.core)
-        }
-
         commonTest.dependencies {
             implementation(project(":core-test"))
             implementation(kotlin("test"))
             implementation(libs.koin.test)
             implementation(libs.ktor.client.core)
+        }
+
+        val desktopTest by getting {
+            dependencies {
+                implementation("org.jetbrains.compose.ui:ui-test-junit4-desktop:1.7.0")
+                if (System.getProperty("os.name") == "Mac OS X" && System.getProperty("os.arch") == "aarch64") {
+                    implementation("org.jetbrains.skiko:skiko-awt-runtime-macos-arm64:0.8.15")
+                }
+            }
         }
     }
 }
@@ -99,4 +103,11 @@ android {
 
 compose.resources {
     packageOfResClass = "com.rim.kmp.presentation"
+}
+
+// Release unit tests are not used in this project and conflict with Kover's test instrumentation.
+tasks.configureEach {
+    if (name == "testReleaseUnitTest") {
+        enabled = false
+    }
 }

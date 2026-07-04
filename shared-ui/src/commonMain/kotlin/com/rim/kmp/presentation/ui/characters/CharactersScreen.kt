@@ -128,7 +128,7 @@ fun CharactersScreen(
 }
 
 @Composable
-private fun CharacterCard(
+internal fun CharacterCard(
     character: Character,
     onClick: () -> Unit,
 ) {
