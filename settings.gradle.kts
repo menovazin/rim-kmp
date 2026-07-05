@@ -16,9 +16,9 @@ dependencyResolutionManagement {
 
 rootProject.name = "rim_kmp"
 
-include(":shared-ui")
+include(":core:ui")
 include(":androidApp")
-include(":domain")
-include(":data")
-include(":logic")
-include(":core-test")
+include(":core:domain")
+include(":core:data")
+include(":core:logic")
+include(":core:test")
