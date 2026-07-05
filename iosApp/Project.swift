@@ -3,7 +3,7 @@ import ProjectDescription
 // Native iOS entry point for RIM. Hosts a SwiftUI/TCA UI that consumes the
 // logic-only `RimLogic` framework via direct integration: a pre-build
 // run-script phase invokes `./gradlew :logic:embedAndSignAppleFrameworkForXcode`
-// (ADR 0008). The native iOS app calls `RimLogicInitializer.init()` to start
+// (ADR 0008). The native iOS app calls `RimLogicInitializer.shared.doInit()` to start
 // shared Koin DI (ADR 0009 / 0015).
 
 let bundleId = "com.rim.kmp"
@@ -71,6 +71,17 @@ let project = Project(
             bundleId: "\(bundleId).tests",
             deploymentTargets: deploymentTargets,
             sources: ["Targets/RimIosTests/Sources/**"],
+            dependencies: [
+                .target(name: "RimIos"),
+            ]
+        ),
+        .target(
+            name: "RimIosUITests",
+            destinations: destinations,
+            product: .uiTests,
+            bundleId: "\(bundleId).uitests",
+            deploymentTargets: deploymentTargets,
+            sources: ["Targets/RimIosUITests/Sources/**"],
             dependencies: [
                 .target(name: "RimIos"),
             ]

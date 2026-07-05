@@ -66,6 +66,7 @@ public struct RimAppBar: View {
                 .frame(width: 40, height: 40)
                 .contentShape(Rectangle())
         }
+        .accessibilityIdentifier(systemName == "line.horizontal.3" ? "drawer_menu_button" : "detail_back_button")
     }
 }
 

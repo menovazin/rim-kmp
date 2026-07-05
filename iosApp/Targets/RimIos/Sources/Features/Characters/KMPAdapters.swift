@@ -87,3 +87,130 @@ enum RimLogicCharactersError: Error {
     case unexpectedNilPayload
     case kotlin(String)
 }
+
+// MARK: - Episode adapters
+//
+// The KMP `Episode` fields already match the ported rim-ios `Episode` value
+// type field-for-field (`id`, `name`, `episodeCode`, `airDate`,
+// `characterIds`), so the mappers are straight copies. The `PagedResult` and
+// `Result` adapters mirror the Character ones (design.md decision 4).
+
+/// Maps the KMP `Episode` onto the ported rim-ios value type.
+func toEpisode(_ kmp: RimLogic.Episode) -> Episode {
+    Episode(
+        id: Int(kmp.id),
+        name: kmp.name,
+        episodeCode: kmp.episodeCode,
+        airDate: kmp.airDate,
+        characterIds: kmp.characterIds.map { $0.intValue }
+    )
+}
+
+/// Maps the KMP `PagedResult<Episode>` onto the ported rim-ios `PageResult<Episode>`.
+/// `hasNext = nextPage != nil`; `page` is supplied by the caller (ADR 0005).
+func toEpisodePageResult(
+    _ kmp: RimLogic.PagedResult<RimLogic.Episode>,
+    currentPage: Int
+) -> PageResult<Episode> {
+    let episodes: [Episode] = (kmp.items as [Any]).compactMap { item in
+        (item as? RimLogic.Episode).map(toEpisode)
+    }
+    return PageResult(
+        items: episodes,
+        page: currentPage,
+        totalPages: Int(kmp.totalPages),
+        hasNext: kmp.nextPage != nil
+    )
+}
+
+/// Deconstructs the SKIE-surfaced sealed `Result<PagedResult<Episode>>` into a
+/// Swift value or a thrown error.
+func toThrowingEpisodePage(
+    _ result: RimLogic.Result<RimLogic.PagedResult<RimLogic.Episode>>
+) throws -> RimLogic.PagedResult<RimLogic.Episode> {
+    switch onEnum(of: result) {
+    case let .success(success):
+        guard let page = success.data else {
+            throw RimLogicCharactersError.unexpectedNilPayload
+        }
+        return page
+    case let .error(failure):
+        throw RimLogicCharactersError.kotlin(failure.error.description)
+    }
+}
+
+// MARK: - Location adapters
+//
+// The KMP `Location` fields already match the ported rim-ios `Location` value
+// type field-for-field (`id`, `name`, `type`, `dimension`, `residentIds`).
+
+/// Maps the KMP `Location` onto the ported rim-ios value type.
+func toLocation(_ kmp: RimLogic.Location) -> Location {
+    Location(
+        id: Int(kmp.id),
+        name: kmp.name,
+        type: kmp.type,
+        dimension: kmp.dimension,
+        residentIds: kmp.residentIds.map { $0.intValue }
+    )
+}
+
+/// Maps the KMP `PagedResult<Location>` onto the ported rim-ios `PageResult<Location>`.
+func toLocationPageResult(
+    _ kmp: RimLogic.PagedResult<RimLogic.Location>,
+    currentPage: Int
+) -> PageResult<Location> {
+    let locations: [Location] = (kmp.items as [Any]).compactMap { item in
+        (item as? RimLogic.Location).map(toLocation)
+    }
+    return PageResult(
+        items: locations,
+        page: currentPage,
+        totalPages: Int(kmp.totalPages),
+        hasNext: kmp.nextPage != nil
+    )
+}
+
+/// Deconstructs the SKIE-surfaced sealed `Result<PagedResult<Location>>` into a
+/// Swift value or a thrown error.
+func toThrowingLocationPage(
+    _ result: RimLogic.Result<RimLogic.PagedResult<RimLogic.Location>>
+) throws -> RimLogic.PagedResult<RimLogic.Location> {
+    switch onEnum(of: result) {
+    case let .success(success):
+        guard let page = success.data else {
+            throw RimLogicCharactersError.unexpectedNilPayload
+        }
+        return page
+    case let .error(failure):
+        throw RimLogicCharactersError.kotlin(failure.error.description)
+    }
+}
+
+// MARK: - ThemeType adapter
+//
+// SKIE surfaces the KMP `ThemeType` enum as a native Swift enum
+// (`RimLogic.ThemeType.light`/`.dark`/`.system`). The ported rim-ios
+// `RimColorScheme` is `dark`/`light`; `SYSTEM` maps to `nil` meaning "follow
+// system" (design.md decision 3).
+
+/// Maps the KMP `ThemeType` onto the ported `RimColorScheme?`.
+/// `DARK → .dark`, `LIGHT → .light`, `SYSTEM → nil` (follow system).
+func toRimColorScheme(_ kmp: RimLogic.ThemeType) -> RimColorScheme? {
+    switch kmp {
+    case .dark:   return .dark
+    case .light:  return .light
+    case .system: return nil
+    @unknown default: return nil
+    }
+}
+
+/// Maps the ported `RimColorScheme` onto the KMP `ThemeType`.
+/// `.dark → DARK`, `.light → LIGHT` (the native iOS Drawer only cycles
+/// dark/light, so `SYSTEM` is never written from this app).
+func toThemeType(_ scheme: RimColorScheme) -> RimLogic.ThemeType {
+    switch scheme {
+    case .dark:  return .dark
+    case .light: return .light
+    }
+}
