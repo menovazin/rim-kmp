@@ -21,7 +21,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.SubcomposeAsyncImage
 import com.rim.kmp.presentation.theme.rimColors
-import com.rim.kmp.presentation.util.AvatarUrlUtils
+import com.rim.kmp.data.util.AvatarUrlUtils
 
 @Composable
 fun CharacterAvatarCircle(

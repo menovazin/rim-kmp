@@ -99,6 +99,7 @@ skills-lock.json
 .clinerules/
 .github/
 .opencode/
+openspec/
 .agents/
 AGENTS.md
 

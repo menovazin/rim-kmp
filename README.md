@@ -62,8 +62,8 @@ rim_droid/
 
 ## API
 
-- Rick and Morty REST API: https://rickandmortyapi.com/api
-- CDN аватарок: `https://semester.syazy.com/rickandmorty/{id}.jpeg`
+- Rick and Morty REST API: https://alpha.syazy.com/api
+- Аватарки персонажей: `https://alpha.syazy.com/api/character/avatar/{id}.jpeg`
 
 ## Референсы
 

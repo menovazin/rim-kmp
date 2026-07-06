@@ -129,7 +129,7 @@ public struct CharactersView: View {
         Character(
             id: i, name: "Character \(i)", status: i % 3 == 0 ? "Dead" : "Alive",
             species: "Human", type: "", gender: "Male",
-            image: "https://rickandmortyapi.com/api/character/avatar/\(i).jpeg",
+            image: "https://alpha.syazy.com/api/character/avatar/\(i).jpeg",
             originName: "Earth", originUrl: "", locationName: "Earth", locationUrl: "",
             episodeIds: [1]
         )
@@ -151,7 +151,7 @@ public struct CharactersView: View {
         Character(
             id: i, name: "Character \(i)", status: "Alive",
             species: "Human", type: "", gender: "Male",
-            image: "https://rickandmortyapi.com/api/character/avatar/\(i).jpeg",
+            image: "https://alpha.syazy.com/api/character/avatar/\(i).jpeg",
             originName: "Earth", originUrl: "", locationName: "Earth", locationUrl: "",
             episodeIds: [1]
         )

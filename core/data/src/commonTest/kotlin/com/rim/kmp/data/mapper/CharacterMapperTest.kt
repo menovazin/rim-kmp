@@ -1,5 +1,6 @@
 package com.rim.kmp.data.mapper
 
+import com.rim.kmp.data.api.ApiConstants
 import com.rim.kmp.data.dto.CharacterDto
 import com.rim.kmp.data.dto.NamedRefDto
 import kotlin.test.Test
@@ -18,19 +19,33 @@ class CharacterMapperTest {
             type = "",
             gender = "Male",
             image = "https://example.com/1.jpeg",
-            origin = NamedRefDto("Earth", "https://rickandmortyapi.com/api/location/1"),
-            location = NamedRefDto("Citadel of Ricks", "https://rickandmortyapi.com/api/location/3"),
+            origin = NamedRefDto("Earth", "https://alpha.syazy.com/api/location/1"),
+            location = NamedRefDto("Citadel of Ricks", "https://alpha.syazy.com/api/location/3"),
             episode = listOf(
-                "https://rickandmortyapi.com/api/episode/1",
-                "https://rickandmortyapi.com/api/episode/2",
+                "https://alpha.syazy.com/api/episode/1",
+                "https://alpha.syazy.com/api/episode/2",
             ),
         )
         val domain = dto.toDomain()
         assertEquals(1, domain.id)
         assertEquals("Rick Sanchez", domain.name)
+        assertEquals("https://example.com/1.jpeg", domain.image)
         assertEquals("Earth", domain.origin)
         assertEquals("Citadel of Ricks", domain.location)
         assertEquals(listOf(1, 2), domain.episodeIds)
+    }
+
+    @Test
+    fun `toDomain fixes relative image url using base url`() {
+        val dto = CharacterDto(
+            id = 1,
+            name = "Rick",
+            image = "/character/avatar/1.jpeg",
+        )
+
+        val domain = dto.toDomain()
+
+        assertEquals("${ApiConstants.BASE_URL.trimEnd('/')}/character/avatar/1.jpeg", domain.image)
     }
 
     @Test

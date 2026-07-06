@@ -35,7 +35,7 @@ class ApiJsonDeserializationTest {
         assertTrue("/location/1" in first.origin.url)
         assertEquals("Citadel of Ricks", first.location.name)
         assertTrue("/location/3" in first.location.url)
-        assertTrue("https://rickandmortyapi.com/api/episode/1" in first.episode)
+        assertTrue("https://alpha.syazy.com/api/episode/1" in first.episode)
     }
 
     @Test
@@ -50,7 +50,7 @@ class ApiJsonDeserializationTest {
         assertEquals("Pilot", first.name)
         assertEquals("December 2, 2013", first.airDate)
         assertEquals("S01E01", first.episode)
-        assertTrue("https://rickandmortyapi.com/api/character/1" in first.characters)
+        assertTrue("https://alpha.syazy.com/api/character/1" in first.characters)
     }
 
     @Test
@@ -65,7 +65,7 @@ class ApiJsonDeserializationTest {
         assertEquals("Earth (C-137)", first.name)
         assertEquals("Planet", first.type)
         assertEquals("Dimension C-137", first.dimension)
-        assertTrue("https://rickandmortyapi.com/api/character/38" in first.residents)
+        assertTrue("https://alpha.syazy.com/api/character/38" in first.residents)
     }
 
     @Test
@@ -134,10 +134,10 @@ class ApiJsonDeserializationTest {
             "info": {"count":826,"pages":42,"next":"?page=2","prev":null},
             "results": [
                 {"id":1,"name":"Rick Sanchez","status":"Alive","species":"Human","type":"","gender":"Male",
-                "origin":{"name":"Earth (C-137)","url":"https://rickandmortyapi.com/api/location/1"},
-                "location":{"name":"Citadel of Ricks","url":"https://rickandmortyapi.com/api/location/3"},
-                "image":"https://rickandmortyapi.com/api/character/avatar/1.jpeg",
-                "episode":["https://rickandmortyapi.com/api/episode/1"],"url":"","created":""}
+                "origin":{"name":"Earth (C-137)","url":"https://alpha.syazy.com/api/location/1"},
+                "location":{"name":"Citadel of Ricks","url":"https://alpha.syazy.com/api/location/3"},
+                "image":"https://alpha.syazy.com/api/character/avatar/1.jpeg",
+                "episode":["https://alpha.syazy.com/api/episode/1"],"url":"","created":""}
             ]
         }"""
 
@@ -145,7 +145,7 @@ class ApiJsonDeserializationTest {
             "info": {"count":51,"pages":3,"next":"?page=2","prev":null},
             "results": [
                 {"id":1,"name":"Pilot","air_date":"December 2, 2013","episode":"S01E01",
-                "characters":["https://rickandmortyapi.com/api/character/1"],"url":"","created":""}
+                "characters":["https://alpha.syazy.com/api/character/1"],"url":"","created":""}
             ]
         }"""
 
@@ -153,7 +153,7 @@ class ApiJsonDeserializationTest {
             "info": {"count":126,"pages":7,"next":"?page=2","prev":null},
             "results": [
                 {"id":1,"name":"Earth (C-137)","type":"Planet","dimension":"Dimension C-137",
-                "residents":["https://rickandmortyapi.com/api/character/38"],"url":"","created":""}
+                "residents":["https://alpha.syazy.com/api/character/38"],"url":"","created":""}
             ]
         }"""
     }

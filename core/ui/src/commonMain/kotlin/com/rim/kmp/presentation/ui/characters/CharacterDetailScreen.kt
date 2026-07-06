@@ -54,7 +54,7 @@ import com.rim.kmp.presentation.theme.rimColors
 import com.rim.kmp.presentation.ui.common.DetailChip
 import com.rim.kmp.presentation.ui.common.DetailInfoRow
 import com.rim.kmp.presentation.ui.common.DetailSectionTitle
-import com.rim.kmp.presentation.util.AvatarUrlUtils
+
 import com.rim.kmp.presentation.util.genderSymbol
 import com.rim.kmp.presentation.util.statusColor
 
@@ -114,7 +114,7 @@ fun CharacterDetailScreen(
                 }
                 .verticalScroll(rememberScrollState()),
         ) {
-            CharacterImage(characterId = character.id, characterName = character.name)
+            CharacterImage(imageUrl = character.image, characterName = character.name)
 
             Spacer(modifier = Modifier.height(16.dp))
 
@@ -166,7 +166,7 @@ fun CharacterDetailScreen(
 }
 
 @Composable
-private fun CharacterImage(characterId: Int, characterName: String) {
+private fun CharacterImage(imageUrl: String, characterName: String) {
     val rimColors = MaterialTheme.rimColors
     Box(
         modifier = Modifier
@@ -175,7 +175,7 @@ private fun CharacterImage(characterId: Int, characterName: String) {
             .fillMaxWidth(),
     ) {
         SubcomposeAsyncImage(
-            model = AvatarUrlUtils.avatarUrlFromId(characterId),
+            model = imageUrl,
             contentDescription = characterName,
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize(),

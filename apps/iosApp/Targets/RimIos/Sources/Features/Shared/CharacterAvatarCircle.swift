@@ -69,13 +69,13 @@ public struct CharacterAvatarCircle: View {
 
 /// Derives Rick & Morty avatar image URLs from a character id.
 ///
-/// Uses the same CDN base as the canonical Flutter `AvatarUrlUtils`:
-/// `https://semester.syazy.com/rickandmorty/<id>.jpeg`.
+/// Uses the same API base as the canonical Flutter `AvatarUrlUtils`:
+/// `https://alpha.syazy.com/api/character/avatar/<id>.jpeg`.
 public enum RimAvatarURL {
-    private static let base = "https://semester.syazy.com/rickandmorty"
+    private static let base = "https://alpha.syazy.com/api/"
 
     /// Returns the avatar URL for the given character id.
     public static func fromId(_ id: Int) -> URL? {
-        URL(string: "\(base)/\(id).jpeg")
+        URL(string: "\(base)character/avatar/\(id).jpeg")
     }
 }

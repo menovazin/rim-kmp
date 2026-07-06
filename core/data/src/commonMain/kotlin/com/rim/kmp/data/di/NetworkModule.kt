@@ -1,5 +1,6 @@
 package com.rim.kmp.data.di
 
+import com.rim.kmp.data.api.ApiConstants
 import com.rim.kmp.data.api.RickAndMortyApi
 import com.rim.kmp.data.api.RickAndMortyApiImpl
 import io.ktor.client.HttpClient
@@ -16,8 +17,6 @@ import kotlinx.serialization.json.Json
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
-internal const val BASE_URL = "https://rickandmortyapi.com/api/"
-
 val networkModule = module {
 
     single<Json> {
@@ -27,7 +26,7 @@ val networkModule = module {
         }
     }
 
-    single(named("baseUrl")) { BASE_URL }
+    single(named("baseUrl")) { ApiConstants.BASE_URL }
 
     single<HttpClient> {
         val engine = get<HttpClientEngine>()

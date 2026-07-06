@@ -41,7 +41,7 @@ import app.cash.paging.compose.collectAsLazyPagingItems
 import coil3.compose.SubcomposeAsyncImage
 import com.rim.kmp.domain.entity.Character
 import com.rim.kmp.presentation.theme.rimColors
-import com.rim.kmp.presentation.util.AvatarUrlUtils
+
 import com.rim.kmp.presentation.util.statusColor
 
 @Composable
@@ -143,7 +143,7 @@ internal fun CharacterCard(
             .clickable(onClick = onClick),
     ) {
         SubcomposeAsyncImage(
-            model = AvatarUrlUtils.avatarUrlFromId(character.id),
+            model = character.image,
             contentDescription = character.name,
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxWidth().weight(1f),

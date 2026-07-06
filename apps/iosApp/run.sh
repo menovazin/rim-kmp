@@ -15,11 +15,6 @@ DERIVED_DATA="./.xcode-derived"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-# Ensure a JDK is on PATH for the embedded Gradle framework build.
-if [ -z "${JAVA_HOME:-}" ] && [ -f "$HOME/.sdkman/candidates/java/current/bin/java" ]; then
-    export JAVA_HOME="$HOME/.sdkman/candidates/java/current"
-fi
-
 echo "==> Generating Xcode project (tuist)"
 tuist generate --no-open
 

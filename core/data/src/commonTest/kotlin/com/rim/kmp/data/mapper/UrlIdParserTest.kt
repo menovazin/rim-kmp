@@ -8,7 +8,7 @@ class UrlIdParserTest {
 
     @Test
     fun `trailingIdOrNull extracts id from valid URL`() {
-        assertEquals(12, "https://rickandmortyapi.com/api/episode/12".trailingIdOrNull())
+        assertEquals(12, "https://alpha.syazy.com/api/episode/12".trailingIdOrNull())
     }
 
     @Test
@@ -19,8 +19,8 @@ class UrlIdParserTest {
     @Test
     fun `toIds converts list of URLs to list of ids`() {
         val urls = listOf(
-            "https://rickandmortyapi.com/api/character/1",
-            "https://rickandmortyapi.com/api/character/42",
+            "https://alpha.syazy.com/api/character/1",
+            "https://alpha.syazy.com/api/character/42",
         )
         assertEquals(listOf(1, 42), urls.toIds())
     }

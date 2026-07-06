@@ -14,8 +14,8 @@ class LocationMapperTest {
             type = "Planet",
             dimension = "Dimension C-137",
             residents = listOf(
-                "https://rickandmortyapi.com/api/character/1",
-                "https://rickandmortyapi.com/api/character/2",
+                "https://alpha.syazy.com/api/character/1",
+                "https://alpha.syazy.com/api/character/2",
             ),
         )
         val domain = dto.toDomain()
