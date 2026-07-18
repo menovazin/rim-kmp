@@ -22,7 +22,13 @@ struct CharacterCard: View {
                             .scaleEffect(1.2)
                     }
                 }
-                .onFailure { _ in }
+                .onFailureView {
+                    ZStack {
+                        theme.colors.background
+                        // Flutter: Icons.broken_image, textSecondary
+                        RimIcon(.brokenImage, size: 32, color: theme.colors.textSecondary)
+                    }
+                }
                 .resizable()
                 .aspectRatio(contentMode: .fill)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)

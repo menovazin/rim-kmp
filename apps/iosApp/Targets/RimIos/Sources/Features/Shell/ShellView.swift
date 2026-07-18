@@ -5,6 +5,7 @@ public struct ShellView: View {
     @Bindable var store: StoreOf<ShellReducer>
     @Environment(\.rimTheme) private var theme
     @Environment(RimThemeController.self) private var themeController
+    @State private var mountedTabs: Set<ShellTab> = [.characters]
 
     public init(store: StoreOf<ShellReducer>) {
         self.store = store
@@ -21,21 +22,36 @@ public struct ShellView: View {
         } content: {
             activeTabView
         }
+        .onChange(of: store.selectedTab) { _, tab in
+            mountedTabs.insert(tab)
+        }
     }
 
-    // MARK: - Active tab
+    // MARK: - Active tab (keep-alive)
 
     @ViewBuilder
     private var activeTabView: some View {
-        switch store.selectedTab {
-        case .characters:
-            charactersTab
+        ZStack {
+            if mountedTabs.contains(.characters) {
+                charactersTab
+                    .opacity(store.selectedTab == .characters ? 1 : 0)
+                    .allowsHitTesting(store.selectedTab == .characters)
+                    .accessibilityHidden(store.selectedTab != .characters)
+            }
 
-        case .episodes:
-            episodesTab
+            if mountedTabs.contains(.episodes) {
+                episodesTab
+                    .opacity(store.selectedTab == .episodes ? 1 : 0)
+                    .allowsHitTesting(store.selectedTab == .episodes)
+                    .accessibilityHidden(store.selectedTab != .episodes)
+            }
 
-        case .locations:
-            locationsTab
+            if mountedTabs.contains(.locations) {
+                locationsTab
+                    .opacity(store.selectedTab == .locations ? 1 : 0)
+                    .allowsHitTesting(store.selectedTab == .locations)
+                    .accessibilityHidden(store.selectedTab != .locations)
+            }
         }
     }
 
@@ -142,7 +158,7 @@ public struct ShellView: View {
                     .padding(.horizontal, RimSpacing.xxl)
 
                 RimDrawerSectionItem(
-                    icon: "rectangle.portrait.and.arrow.right",
+                    icon: .logout,
                     title: "Sign Out",
                     isSelected: false,
                     action: { store.send(.signOutTapped) }
@@ -156,10 +172,8 @@ public struct ShellView: View {
     @ViewBuilder
     private var drawerHeader: some View {
         HStack(spacing: 0) {
-            Image(systemName: "atom")
-                .font(.system(size: 24))
-                .foregroundStyle(theme.colors.primary)
-                .frame(width: 24, height: 24)
+            // Flutter shell: Icons.science_outlined, primary
+            RimIcon(.scienceOutlined, size: 24, color: theme.colors.primary)
 
             Spacer()
                 .frame(width: 12)
@@ -173,12 +187,14 @@ public struct ShellView: View {
 
             Button {
                 themeController.toggle()
-                store.send(.themeToggleTapped)
             } label: {
-                Image(systemName: themeController.scheme == .dark ? "sun.max" : "moon")
-                    .font(.system(size: 24))
-                    .foregroundStyle(theme.colors.textPrimary)
-                    .frame(width: 40, height: 40)
+                // Flutter: light_mode_outlined when dark (switch to light), else dark_mode_outlined
+                RimIcon(
+                    themeController.scheme == .dark ? .lightModeOutlined : .darkModeOutlined,
+                    size: 24,
+                    color: theme.colors.textPrimary
+                )
+                .frame(width: 40, height: 40)
             }
             .accessibilityIdentifier("theme_toggle_button")
         }
@@ -189,21 +205,21 @@ public struct ShellView: View {
     private var drawerSectionItems: some View {
         VStack(spacing: 0) {
             RimDrawerSectionItem(
-                icon: "person.2",
+                icon: .peopleAltOutlined,
                 title: "Characters",
                 isSelected: store.selectedTab == .characters,
                 action: { store.send(.tabSelected(.characters)) }
             )
             .accessibilityIdentifier("drawer_item_characters")
             RimDrawerSectionItem(
-                icon: "film",
+                icon: .movieOutlined,
                 title: "Episodes",
                 isSelected: store.selectedTab == .episodes,
                 action: { store.send(.tabSelected(.episodes)) }
             )
             .accessibilityIdentifier("drawer_item_episodes")
             RimDrawerSectionItem(
-                icon: "globe",
+                icon: .publicOutlined,
                 title: "Locations",
                 isSelected: store.selectedTab == .locations,
                 action: { store.send(.tabSelected(.locations)) }

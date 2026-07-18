@@ -54,13 +54,9 @@ public struct CharacterAvatarCircle: View {
                 Circle().fill(theme.colors.surface)
             )
             .overlay(
-                Group {
-                    // Error fallback shown when KFImage fails
-                    Image(systemName: "person")
-                        .font(.system(size: 24))
-                        .foregroundStyle(theme.colors.textSecondary)
-                }
-                .opacity(0) // KF handles this via .onFailure; kept for parity
+                // Flutter avatar fallback: Icons.person size 24
+                RimIcon(.person, size: 24, color: theme.colors.textSecondary)
+                    .opacity(0) // KF handles failure; kept for parity reference
             )
     }
 }
@@ -70,9 +66,9 @@ public struct CharacterAvatarCircle: View {
 /// Derives Rick & Morty avatar image URLs from a character id.
 ///
 /// Uses the same API base as the canonical Flutter `AvatarUrlUtils`:
-/// `https://alpha.syazy.com/api/character/avatar/<id>.jpeg`.
+/// `https://alpha.syazy.com:1180/api/character/avatar/<id>.jpeg`.
 public enum RimAvatarURL {
-    private static let base = "https://alpha.syazy.com/api/"
+    private static let base = "https://alpha.syazy.com:1180/api/"
 
     /// Returns the avatar URL for the given character id.
     public static func fromId(_ id: Int) -> URL? {

@@ -14,6 +14,7 @@ struct RimApp: App {
     init() {
         // Start shared KMP DI before any repository/use-case resolution.
         RimLogicInitializer.shared.doInit()
+        RimFonts.registerIfNeeded()
         let persistence = ThemeStorePersistenceAdapter(store: .live)
         _themeController = State(wrappedValue: RimThemeController(persistence: persistence))
     }
