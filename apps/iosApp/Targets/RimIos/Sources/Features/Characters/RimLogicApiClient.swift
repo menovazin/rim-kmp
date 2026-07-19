@@ -144,41 +144,22 @@ extension RimLogicApiClient {
     /// `Result` enum, and maps onto the ported `PageResult<T>` value types.
     static let live: RimLogicApiClient = RimLogicApiClient(
         fetchCharacters: { page in
-            do {
-                NSLog("RIMDBG: fetchCharacters(\(page)) start")
-                let repo = try characterRepository()
-                let result = try await repo.getCharacters(page: Int32(page))
-                NSLog("RIMDBG: fetchCharacters(\(page)) result=\(result)")
-                let paged = try toThrowingCharacterPage(result)
-                return toCharacterPageResult(paged, currentPage: page)
-            } catch {
-                NSLog("RIMDBG: fetchCharacters(\(page)) failed: \(error)")
-                throw error
-            }
+            let repo = try characterRepository()
+            let result = try await repo.getCharacters(page: Int32(page))
+            let paged = try toThrowingCharacterPage(result)
+            return toCharacterPageResult(paged, currentPage: page)
         },
         fetchEpisodes: { page in
-            do {
-                NSLog("RIMDBG: fetchEpisodes(\(page)) start")
-                let repo = try episodeRepository()
-                let result = try await repo.getEpisodes(page: Int32(page))
-                let paged = try toThrowingEpisodePage(result)
-                return toEpisodePageResult(paged, currentPage: page)
-            } catch {
-                NSLog("RIMDBG: fetchEpisodes(\(page)) failed: \(error)")
-                throw error
-            }
+            let repo = try episodeRepository()
+            let result = try await repo.getEpisodes(page: Int32(page))
+            let paged = try toThrowingEpisodePage(result)
+            return toEpisodePageResult(paged, currentPage: page)
         },
         fetchLocations: { page in
-            do {
-                NSLog("RIMDBG: fetchLocations(\(page)) start")
-                let repo = try locationRepository()
-                let result = try await repo.getLocations(page: Int32(page))
-                let paged = try toThrowingLocationPage(result)
-                return toLocationPageResult(paged, currentPage: page)
-            } catch {
-                NSLog("RIMDBG: fetchLocations(\(page)) failed: \(error)")
-                throw error
-            }
+            let repo = try locationRepository()
+            let result = try await repo.getLocations(page: Int32(page))
+            let paged = try toThrowingLocationPage(result)
+            return toLocationPageResult(paged, currentPage: page)
         }
     )
 }

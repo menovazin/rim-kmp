@@ -1,72 +1,62 @@
-# RIM — Rick and Morty Explorer (Android)
+# Rim and Morty (KMP: Android / iOS+TCA / CMP)
 
-Нативный Android-порт приложения RIM с Flutter на Kotlin + Jetpack Compose, построенный по принципам Clean Architecture.
+## Краткое описание
 
-## Стек
+Kotlin Multiplatform — кроссплатформенная реализация приложения Rim and Morty. Общая логика (домен, репозитории, сеть) живёт в KMP-модулях и переиспользуется на **трёх точках входа**: Android, нативный iOS (SwiftUI/TCA + общий kotlin код), Compose Multiplatform на iOS.
+---
 
-| Компонент | Технология |
-|---|---|
-| Язык | Kotlin 2.0 |
-| UI | Jetpack Compose (Material 3) |
-| Архитектура | Clean Architecture (многомодульная) |
-| DI | Hilt |
-| Навигация | Navigation Compose (type-safe routes) |
-| Сеть | Retrofit + OkHttp |
-| Пагинация | Paging3 |
-| Изображения | Coil |
-| Безопасное хранилище | EncryptedSharedPreferences |
-| Линт | Detekt |
-| Покрытие | Kover |
-| Тесты | JUnit + Mockito + Truth + Turbine |
+## Стек технологий
 
-## Структура модулей
+| Слой | Технология | Назначение |
+|---|---|---|
+| Архитектура | Kotlin Multiplatform (KMP) | Общий домен и data-слой |
+| UI (Android + CMP-iOS) | Compose Multiplatform | Декларативный UI |
+| UI (нативный iOS) | SwiftUI + The Composable Architecture | Нативный iOS-UI |
+| DI | Koin | Мультиплатформенное внедрение зависимостей |
+| Сеть | Ktor | Multiplatform HTTP-клиент |
+| Пагинация | PagingSource (custom per entity) | Infinite scroll |
+| Хранение | multiplatform-settings | Токен fake-login |
+| Генерация iOS-проекта | Tuist | Xcode-проект для обоих iOS-приложений |
+| Линт | Detekt | Статический анализ |
 
-```
-rim_droid/
-├── domain/        ← Чистый Kotlin: сущности, интерфейсы репозиториев, use-case'ы
-├── data/          ← Retrofit API, DTO, мапперы, PagingSource, реализации репозиториев
-├── presentation/  ← Compose UI, ViewModel'и, Hilt DI, навигация
-└── core-test/     ← Общие тестовые зависимости и хелперы
-```
+---
 
-**Правила зависимостей:** `domain` → ничего; `data` → `domain`; `presentation` → `domain` + `data`.
+## Особенности
+
+- **Три точки входа:** Android (`androidApp`) · iOS+TCA (`iosApp` + `RimLogic`) · iOS CMP (`iosAppCmp`).
+- **Модульная структура:** `domain` (pure Kotlin) · `data` (Ktor, DTO, мапперы, репозитории) · `shared-ui` (Compose Multiplatform UI) · `logic` (KMP-umbrella для `RimLogic`) · `androidApp` · `core-test`.
+- **Strict dependency rules:** `domain` → ничего; `data` → `domain`; `shared-ui` → `domain` + `data`; `androidApp` → `shared-ui`; нативный iOS зависит от `logic`.
+- **Fake-login** — экран входа с генерацией токена.
+- **Characters / Episodes / Locations** — каталоги с infinite scroll и detail-экранами (общая логика + UI по target).
+- **Локализация** — English-only (`resourceConfigurations += setOf("en")`).
+- **API:** `https://alpha.syazy.com:1180/api` (контракт, совместимый с Rick and Morty API; backend линейки — [rim-backend](https://github.com/menovazin/rim-backend)).
+
+---
 
 ## Запуск
 
+Три точки запуска — выбери нужный вариант. JDK 21 требуется для embedded Gradle framework build.
+
+**Android:**
 ```bash
-# Сборка debug APK
-./gradlew assembleDebug
-
-# Статический анализ
-./gradlew detekt
-
-# Unit-тесты
-./gradlew test
-
-# Отчёт покрытия
-./gradlew koverHtmlReport
+./gradlew :androidApp:installDebug
 ```
 
-Требуется JDK 17+ и Android SDK (compileSdk 34).
+**iOS (нативный, SwiftUI/TCA):**
+```bash
+cd apps/iosApp && ./run.sh
+```
 
-## Фичи
+**iOS (Compose Multiplatform):**
+```bash
+cd apps/iosAppCmp && ./run.sh
+```
 
-- **Fake-login** — экран входа с генерацией токена в EncryptedSharedPreferences
-- **Splash-гейт** — автоматический редирект по наличию токена
-- **Боковое меню** — ModalNavigationDrawer с разделами: Персонажи, Эпизоды, Локации, Выйти
-- **Адаптивная сетка** — LazyVerticalGrid (1–6 колонок по ширине экрана)
-- **Paging3** — бесконечная прокрутка для всех каталогов
-- **Detail-экраны** — с pinch-to-zoom, иконками пола/типа, аватарками
-- **Визуальное обогащение** — CDN аватарки, парсинг S01E01, иконки типа локации
-- **Локализация** — EN/ES (values, values-es)
+Каждый `run.sh` генерирует Xcode-проект через Tuist, билдит соответствующий scheme и устанавливает/запускает в симуляторе.
 
-## API
+---
 
-- Rick and Morty REST API: https://alpha.syazy.com:1180/api
-- Аватарки персонажей: `https://alpha.syazy.com:1180/api/character/avatar/{id}.jpeg`
+## Ссылки
 
-## Референсы
-
-- `arch-refs/rim-flutter` — исходная Flutter-реализация (только чтение)
-- `arch-refs/android-template` — эталонный Android-шаблон AliAsadi (только чтение)
-- `openspec/changes/port-rim-to-android-native/` — OpenSpec-артефакты портирования
+- Хаб: https://github.com/menovazin/rim-main
+- Бэкенд: https://github.com/menovazin/rim-backend
