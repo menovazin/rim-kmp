@@ -19,11 +19,11 @@ class CharacterMapperTest {
             type = "",
             gender = "Male",
             image = "https://example.com/1.jpeg",
-            origin = NamedRefDto("Earth", "https://alpha.syazy.com/api/location/1"),
-            location = NamedRefDto("Citadel of Ricks", "https://alpha.syazy.com/api/location/3"),
+            origin = NamedRefDto("Earth", "https://alpha.syazy.com:1180/api/location/1"),
+            location = NamedRefDto("Citadel of Ricks", "https://alpha.syazy.com:1180/api/location/3"),
             episode = listOf(
-                "https://alpha.syazy.com/api/episode/1",
-                "https://alpha.syazy.com/api/episode/2",
+                "https://alpha.syazy.com:1180/api/episode/1",
+                "https://alpha.syazy.com:1180/api/episode/2",
             ),
         )
         val domain = dto.toDomain()

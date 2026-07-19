@@ -18,7 +18,7 @@ class AvatarUrlUtilsTest {
 
     @Test
     fun `getCustomAvatarUrl returns absolute url unchanged`() {
-        val url = "https://alpha.syazy.com/api/character/avatar/1.jpeg"
+        val url = "https://alpha.syazy.com:1180/api/character/avatar/1.jpeg"
 
         assertEquals(url, AvatarUrlUtils.getCustomAvatarUrl(url))
     }

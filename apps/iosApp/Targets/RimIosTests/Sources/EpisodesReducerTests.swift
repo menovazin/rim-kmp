@@ -64,6 +64,17 @@ final class EpisodesReducerTests: XCTestCase {
     }
 
     @MainActor
+    func test_onAppear_whileLoadingInitial_doesNotResendLoadInitial() async {
+        let store = TestStore(
+            initialState: EpisodesReducer.State(isLoadingInitial: true)
+        ) {
+            EpisodesReducer()
+        }
+
+        await store.send(.onAppear)
+    }
+
+    @MainActor
     func test_initialLoadFailure_setsLoadFailed() async {
         let store = TestStore(initialState: EpisodesReducer.State()) {
             EpisodesReducer()

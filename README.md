@@ -62,8 +62,8 @@ rim_droid/
 
 ## API
 
-- Rick and Morty REST API: https://alpha.syazy.com/api
-- Аватарки персонажей: `https://alpha.syazy.com/api/character/avatar/{id}.jpeg`
+- Rick and Morty REST API: https://alpha.syazy.com:1180/api
+- Аватарки персонажей: `https://alpha.syazy.com:1180/api/character/avatar/{id}.jpeg`
 
 ## Референсы
 

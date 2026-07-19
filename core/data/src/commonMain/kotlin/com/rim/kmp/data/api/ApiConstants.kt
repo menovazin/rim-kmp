@@ -6,5 +6,5 @@ package com.rim.kmp.data.api
  * Mirrors Flutter `ApiConstants.baseUrl` — one source of truth for the API host.
  */
 object ApiConstants {
-    const val BASE_URL = "https://alpha.syazy.com/api/"
+    const val BASE_URL = "https://alpha.syazy.com:1180/api/"
 }

@@ -27,7 +27,7 @@ class RickAndMortyApiTest {
         isLenient = true
     }
 
-    private val baseUrl = "https://alpha.syazy.com/api/"
+    private val baseUrl = "https://alpha.syazy.com:1180/api/"
 
     @Test
     fun `getCharacters requests character page with GET`() = runWithMockEngine(
@@ -139,17 +139,17 @@ class RickAndMortyApiTest {
             "info": {"count":826,"pages":42,"next":"?page=2","prev":null},
             "results": [
                 {"id":1,"name":"Rick Sanchez","status":"Alive","species":"Human","type":"","gender":"Male",
-                "origin":{"name":"Earth (C-137)","url":"https://alpha.syazy.com/api/location/1"},
-                "location":{"name":"Citadel of Ricks","url":"https://alpha.syazy.com/api/location/3"},
-                "image":"https://alpha.syazy.com/api/character/avatar/1.jpeg","episode":[],"url":"","created":""}
+                "origin":{"name":"Earth (C-137)","url":"https://alpha.syazy.com:1180/api/location/1"},
+                "location":{"name":"Citadel of Ricks","url":"https://alpha.syazy.com:1180/api/location/3"},
+                "image":"https://alpha.syazy.com:1180/api/character/avatar/1.jpeg","episode":[],"url":"","created":""}
             ]
         }"""
 
         const val CHARACTER_42 = """{
             "id":42,"name":"Mr. Meeseeks","status":"unknown","species":"Humanoid","type":"Meeseeks","gender":"Male",
-            "origin":{"name":"Mr. Meeseeks Box","url":"https://alpha.syazy.com/api/location/53"},
-            "location":{"name":"Earth (Replacement Dimension)","url":"https://alpha.syazy.com/api/location/20"},
-            "image":"https://alpha.syazy.com/api/character/avatar/42.jpeg","episode":[],"url":"","created":""
+            "origin":{"name":"Mr. Meeseeks Box","url":"https://alpha.syazy.com:1180/api/location/53"},
+            "location":{"name":"Earth (Replacement Dimension)","url":"https://alpha.syazy.com:1180/api/location/20"},
+            "image":"https://alpha.syazy.com:1180/api/character/avatar/42.jpeg","episode":[],"url":"","created":""
         }"""
 
         const val EPISODES_PAGE = """{

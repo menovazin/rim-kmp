@@ -95,8 +95,10 @@ openspec/archive/
 # AI Agent Skills
 .skills/
 skills-lock.json
+.claude/
 .cline/
 .clinerules/
+.cursor/
 .github/
 .opencode/
 openspec/

@@ -64,6 +64,17 @@ final class LocationsReducerTests: XCTestCase {
     }
 
     @MainActor
+    func test_onAppear_whileLoadingInitial_doesNotResendLoadInitial() async {
+        let store = TestStore(
+            initialState: LocationsReducer.State(isLoadingInitial: true)
+        ) {
+            LocationsReducer()
+        }
+
+        await store.send(.onAppear)
+    }
+
+    @MainActor
     func test_initialLoadFailure_setsLoadFailed() async {
         let store = TestStore(initialState: LocationsReducer.State()) {
             LocationsReducer()

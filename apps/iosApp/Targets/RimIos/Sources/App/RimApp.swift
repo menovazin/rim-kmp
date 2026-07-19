@@ -21,8 +21,8 @@ struct RimApp: App {
 
     var body: some Scene {
         WindowGroup {
-            // `RimRootView` (ported from rim-ios) constructs `AppRootView`
-            // with the `AppRoot` reducer and wires `TokenStore.live`.
+            // `RimRootView` hosts a stable `@State` store of `AppRoot`;
+            // live deps (TokenStore, etc.) come from DependencyKey.liveValue.
             RimRootView()
                 .rimTheme(themeController.theme)
                 .environment(themeController)
