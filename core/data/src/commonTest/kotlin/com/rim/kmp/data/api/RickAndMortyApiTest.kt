@@ -24,7 +24,7 @@ class RickAndMortyApiTest {
 
     private val json = Json {
         ignoreUnknownKeys = true
-        isLenient = true
+
     }
 
     private val baseUrl = "https://alpha.syazy.com:1180/api/"

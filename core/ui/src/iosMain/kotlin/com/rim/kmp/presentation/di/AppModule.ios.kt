@@ -1,6 +1,5 @@
 package com.rim.kmp.presentation.di
 
-import com.rim.kmp.data.di.dispatcherModule
 import com.rim.kmp.data.di.networkModule
 import com.rim.kmp.data.di.platformNetworkModule
 import com.rim.kmp.data.di.platformSessionModule
@@ -26,7 +25,6 @@ val appModule = module {
         useCaseModule,
         sessionModule,
         themeModule,
-        dispatcherModule,
         sharedUiModule,
     )
 }

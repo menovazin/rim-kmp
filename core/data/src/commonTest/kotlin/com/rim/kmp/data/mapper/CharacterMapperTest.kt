@@ -40,7 +40,13 @@ class CharacterMapperTest {
         val dto = CharacterDto(
             id = 1,
             name = "Rick",
+            status = "Alive",
+            species = "Human",
+            gender = "Male",
             image = "/character/avatar/1.jpeg",
+            origin = NamedRefDto(name = "", url = ""),
+            location = NamedRefDto(name = "", url = ""),
+            episode = emptyList(),
         )
 
         val domain = dto.toDomain()
@@ -50,7 +56,17 @@ class CharacterMapperTest {
 
     @Test
     fun `toDomain handles empty episode list`() {
-        val dto = CharacterDto(id = 2, name = "Test", episode = emptyList())
+        val dto = CharacterDto(
+            id = 2,
+            name = "Test",
+            status = "Alive",
+            species = "Human",
+            gender = "Male",
+            image = "",
+            origin = NamedRefDto(name = "", url = ""),
+            location = NamedRefDto(name = "", url = ""),
+            episode = emptyList(),
+        )
         assertTrue(dto.toDomain().episodeIds.isEmpty())
     }
 }

@@ -15,8 +15,10 @@ import dev.mokkery.answering.throws
 import dev.mokkery.answering.returns
 import dev.mokkery.everySuspend
 import dev.mokkery.mock
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlinx.coroutines.test.runTest
@@ -80,6 +82,16 @@ class PagingSourceTest {
         val result = source.load(PagingSource.LoadParams.Refresh(key = null, loadSize = 20, placeholdersEnabled = false))
 
         assertIs<PagingSource.LoadResult.Error<Int, Character>>(result)
+    }
+
+    @Test
+    fun `CharacterPagingSource rethrows cancellation instead of LoadResult Error`() = runTest {
+        everySuspend { api.getCharacters(page = 1) } throws CancellationException("cancelled")
+
+        val source = CharacterPagingSource(api)
+        assertFailsWith<CancellationException> {
+            source.load(PagingSource.LoadParams.Refresh(key = null, loadSize = 20, placeholdersEnabled = false))
+        }
     }
 
     @Test

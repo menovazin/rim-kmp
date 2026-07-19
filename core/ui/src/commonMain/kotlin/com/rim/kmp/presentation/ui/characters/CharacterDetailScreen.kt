@@ -170,9 +170,12 @@ private fun CharacterImage(imageUrl: String, characterName: String) {
     val rimColors = MaterialTheme.rimColors
     Box(
         modifier = Modifier
-            .clip(RoundedCornerShape(16.dp))
+            // Match Flutter/iOS detail body padding (EdgeInsets.all(16) / RimSpacing.xxl):
+            // 16dp inset so hero image is not edge-to-edge (DESIGN_SYSTEM H-padding 16dp).
+            .fillMaxWidth()
+            .padding(start = 16.dp, top = 16.dp, end = 16.dp)
             .aspectRatio(1f)
-            .fillMaxWidth(),
+            .clip(RoundedCornerShape(16.dp)),
     ) {
         SubcomposeAsyncImage(
             model = imageUrl,

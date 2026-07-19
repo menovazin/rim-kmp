@@ -11,8 +11,10 @@ import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.utils.io.errors.IOException
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
@@ -21,7 +23,6 @@ class SafeApiCallTest {
 
     private val json = Json {
         ignoreUnknownKeys = true
-        isLenient = true
     }
 
     private fun clientWithEngine(engine: MockEngine): HttpClient = HttpClient(engine) {
@@ -79,6 +80,13 @@ class SafeApiCallTest {
 
         assertIs<Result.Error>(result)
         assertEquals(cause, result.error)
+    }
+
+    @Test
+    fun `rethrows cancellation instead of wrapping as error`() = runTest {
+        assertFailsWith<CancellationException> {
+            safeApiCall<String> { throw CancellationException("cancelled") }
+        }
     }
 
     @Test

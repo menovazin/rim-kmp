@@ -2,15 +2,16 @@ package com.rim.kmp.data.dto
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
 class ApiJsonDeserializationTest {
 
     private val json = Json {
         ignoreUnknownKeys = true
-        isLenient = true
     }
 
     @Test
@@ -109,6 +110,46 @@ class ApiJsonDeserializationTest {
 
         val character = json.decodeFromString(CharacterDto.serializer(), payload)
         assertTrue(character.type.isEmpty())
+    }
+
+    @Test
+    fun `missing required character id fails deserialization`() {
+        val payload = """
+            {
+                "name": "No Id",
+                "status": "Alive",
+                "species": "Human",
+                "gender": "Male",
+                "image": "",
+                "origin": {"name":"","url":""},
+                "location": {"name":"","url":""},
+                "episode": []
+            }
+        """.trimIndent()
+
+        assertFailsWith<SerializationException> {
+            json.decodeFromString(CharacterDto.serializer(), payload)
+        }
+    }
+
+    @Test
+    fun `missing required character name fails deserialization`() {
+        val payload = """
+            {
+                "id": 1,
+                "status": "Alive",
+                "species": "Human",
+                "gender": "Male",
+                "image": "",
+                "origin": {"name":"","url":""},
+                "location": {"name":"","url":""},
+                "episode": []
+            }
+        """.trimIndent()
+
+        assertFailsWith<SerializationException> {
+            json.decodeFromString(CharacterDto.serializer(), payload)
+        }
     }
 
     @Test

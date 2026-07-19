@@ -1,6 +1,5 @@
 package com.rim.kmp.logic
 
-import com.rim.kmp.data.di.dispatcherModule
 import com.rim.kmp.data.di.networkModule
 import com.rim.kmp.data.di.platformNetworkModule
 import com.rim.kmp.data.di.platformSessionModule
@@ -32,7 +31,6 @@ actual object RimLogicInitializer {
                 useCaseModule,
                 sessionModule,
                 themeModule,
-                dispatcherModule,
             )
         }
     }
