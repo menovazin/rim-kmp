@@ -1,13 +1,14 @@
 package com.rim.kmp.android
 
 import android.content.res.Configuration
+import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
-import androidx.core.view.WindowCompat
 import com.rim.kmp.domain.entity.ThemeType
 import com.rim.kmp.presentation.RimApp
 import com.rim.kmp.presentation.navigation.CharacterNavType
@@ -33,8 +34,20 @@ class MainActivity : ComponentActivity() {
                 themeType == ThemeType.LIGHT
             }
             SideEffect {
-                WindowCompat.getInsetsController(window, window.decorView)
-                    .isAppearanceLightStatusBars = isLight
+                val statusBarStyle = if (isLight) {
+                    SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
+                } else {
+                    SystemBarStyle.dark(AndroidColor.TRANSPARENT)
+                }
+                val navigationBarStyle = if (isLight) {
+                    SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT)
+                } else {
+                    SystemBarStyle.dark(AndroidColor.TRANSPARENT)
+                }
+                enableEdgeToEdge(
+                    statusBarStyle = statusBarStyle,
+                    navigationBarStyle = navigationBarStyle,
+                )
             }
             RimApp(
                 characterNavType = CharacterNavType,

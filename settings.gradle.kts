@@ -18,6 +18,7 @@ rootProject.name = "rim_kmp"
 
 include(":core:ui")
 include(":androidApp")
+project(":androidApp").projectDir = file("apps/androidApp")
 include(":core:domain")
 include(":core:data")
 include(":core:logic")

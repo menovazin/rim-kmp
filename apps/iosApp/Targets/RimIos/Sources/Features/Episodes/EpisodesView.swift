@@ -126,7 +126,7 @@ struct EpisodeTile: View {
             RimIcon(.chevronRight, size: 24, color: theme.colors.textSecondary)
         }
         .padding(.horizontal, RimSpacing.xxl)
-        .padding(.vertical, RimSpacing.xl)
+        .padding(.vertical, RimSpacing.xxl)
         .background(theme.colors.surface)
         .clipShape(RoundedRectangle(cornerRadius: RimRadius.card))
     }

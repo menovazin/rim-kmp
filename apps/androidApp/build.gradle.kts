@@ -22,6 +22,8 @@ android {
         release {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // Debug signing so installRelease / run.sh --release work locally.
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 

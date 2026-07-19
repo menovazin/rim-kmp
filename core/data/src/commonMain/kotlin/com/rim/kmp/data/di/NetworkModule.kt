@@ -17,6 +17,8 @@ import kotlinx.serialization.json.Json
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
+const val IMAGE_HTTP_CLIENT = "image"
+
 val networkModule = module {
 
     single<Json> {
@@ -52,6 +54,24 @@ val networkModule = module {
                 level = LogLevel.INFO
             }
 
+            install(HttpTimeout) {
+                requestTimeoutMillis = 30_000
+                connectTimeoutMillis = 30_000
+                socketTimeoutMillis = 30_000
+            }
+        }
+    }
+
+    /**
+     * Dedicated client for Coil image downloads.
+     *
+     * Uses its own engine (see [platformNetworkModule]) so avatar thrash cannot
+     * starve JSON API traffic. Minimal config: timeouts only — Coil already has
+     * absolute image URLs; concurrency is enforced in the Coil interceptor.
+     */
+    single<HttpClient>(named(IMAGE_HTTP_CLIENT)) {
+        val engine = get<HttpClientEngine>(named(IMAGE_HTTP_CLIENT))
+        HttpClient(engine) {
             install(HttpTimeout) {
                 requestTimeoutMillis = 30_000
                 connectTimeoutMillis = 30_000
