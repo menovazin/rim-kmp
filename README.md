@@ -1,8 +1,10 @@
-# Rim and Morty (KMP: Android / iOS+TCA / CMP)
+# RIM (KMP: Android / iOS+TCA / CMP)
 
 ## Краткое описание
 
-Kotlin Multiplatform — кроссплатформенная реализация приложения Rim and Morty. Общая логика (домен, репозитории, сеть) живёт в KMP-модулях и переиспользуется на **трёх точках входа**: Android, нативный iOS (SwiftUI/TCA + общий kotlin код), Compose Multiplatform на iOS.
+Kotlin Multiplatform-приложение для просмотра персонажей, эпизодов и локаций вселенной Rick and Morty. Общая логика (домен, репозитории, сеть) живёт в KMP-модулях и переиспользуется на нескольких платформах.
+
+Один репозиторий — три точки входа: Android-приложение, нативный iOS на SwiftUI + TCA (с общим Kotlin-кодом) и iOS на Compose Multiplatform. Можно сравнить нативные и shared-UI подходы, не клонируя несколько проектов.
 
 ---
 
@@ -16,7 +18,7 @@ Kotlin Multiplatform — кроссплатформенная реализаци
 | DI | Koin | Мультиплатформенное внедрение зависимостей |
 | Сеть | Ktor | Multiplatform HTTP-клиент |
 | Пагинация | PagingSource (custom per entity) | Infinite scroll |
-| Хранение | multiplatform-settings | Токен fake-login |
+| Хранение | multiplatform-settings | Токен fake-login, тема |
 | Генерация iOS-проекта | Tuist | Xcode-проект для обоих iOS-приложений |
 | Линт | Detekt | Статический анализ |
 
@@ -29,8 +31,8 @@ Kotlin Multiplatform — кроссплатформенная реализаци
 - **Strict dependency rules:** `domain` → ничего; `data` → `domain`; `shared-ui` → `domain` + `data`; `androidApp` → `shared-ui`; нативный iOS зависит от `logic`.
 - **Fake-login** — экран входа с генерацией токена.
 - **Characters / Episodes / Locations** — каталоги с infinite scroll и detail-экранами (общая логика + UI по target).
+- **Тема** — light / dark / system (persist; toggle light↔dark в UI).
 - **Локализация** — English-only (`resourceConfigurations += setOf("en")`).
-- **API:** `https://alpha.syazy.com:1180/api` (контракт, совместимый с Rick and Morty API; backend линейки — [rim-backend](https://github.com/menovazin/rim-backend)).
 
 ---
 
