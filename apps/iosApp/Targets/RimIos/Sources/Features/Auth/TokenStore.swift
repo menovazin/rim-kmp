@@ -9,7 +9,7 @@ import RimLogic
 // are ported verbatim from rim-ios so `AppRoot`/`LoginReducer` and their tests
 // transfer unchanged. Only the `liveValue` is rewired: it forwards to the
 // shared KMP `SessionRepository` (resolved via the `sessionRepository()`
-// Kotlin accessor exposed by `:logic`) instead of rim-ios's Keychain
+// Kotlin accessor exposed by `:core:umbrella`) instead of rim-ios's Keychain
 // implementation (design.md decision 2). No Swift Keychain code remains.
 
 @DependencyClient
@@ -69,7 +69,7 @@ extension TokenStore {
 extension TokenStore {
     /// Production (live) `TokenStore` backed by the shared `SessionRepository`
     /// (resolved via the SKIE-surfaced `sessionRepository()` accessor on
-    /// `:logic`). `SessionRepository` is synchronous in Kotlin; the `async`
+    /// `:core:umbrella`). `SessionRepository` is synchronous in Kotlin; the `async`
     /// closures wrap the synchronous calls (no `await` needed — they return
     /// immediately, matching the rim-ios `TokenStore` closure signatures).
     /// The shared `:data` iOS session storage (ADR 0006) backs the token, so

@@ -27,8 +27,8 @@ Kotlin Multiplatform-приложение для просмотра персон
 ## Особенности
 
 - **Три точки входа:** Android (`androidApp`) · iOS+TCA (`iosApp` + `RimLogic`) · iOS CMP (`iosAppCmp`).
-- **Модульная структура:** `domain` (pure Kotlin) · `data` (Ktor, DTO, мапперы, репозитории) · `shared-ui` (Compose Multiplatform UI) · `logic` (KMP-umbrella для `RimLogic`) · `androidApp` · `core-test`.
-- **Strict dependency rules:** `domain` → ничего; `data` → `domain`; `shared-ui` → `domain` + `data`; `androidApp` → `shared-ui`; нативный iOS зависит от `logic`.
+- **Модульная структура:** `domain` (pure Kotlin) · `data` (Ktor, DTO, мапперы, репозитории) · `shared-ui` / `core:ui` (Compose Multiplatform UI) · `umbrella` (KMP-umbrella для `RimLogic`) · `androidApp` · `core-test`.
+- **Strict dependency rules:** `domain` → ничего; `data` → `domain`; `shared-ui` → `domain` + `data`; `androidApp` → `shared-ui`; нативный iOS зависит от `umbrella`.
 - **Fake-login** — экран входа с генерацией токена.
 - **Characters / Episodes / Locations** — каталоги с infinite scroll и detail-экранами (общая логика + UI по target).
 - **Тема** — light / dark / system (persist; toggle light↔dark в UI).

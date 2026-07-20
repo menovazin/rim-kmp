@@ -139,7 +139,7 @@ extension RimLogicApiClient {
 extension RimLogicApiClient {
     /// Live client: resolves the shared repositories from Koin (via the
     /// SKIE-surfaced `characterRepository()`/`episodeRepository()`/`locationRepository()`
-    /// accessors on `:logic`), calls the SKIE-async `getCharacters(page:)` /
+    /// accessors on `:core:umbrella`), calls the SKIE-async `getCharacters(page:)` /
     /// `getEpisodes(page:)` / `getLocations(page:)`, deconstructs each sealed
     /// `Result` enum, and maps onto the ported `PageResult<T>` value types.
     static let live: RimLogicApiClient = RimLogicApiClient(

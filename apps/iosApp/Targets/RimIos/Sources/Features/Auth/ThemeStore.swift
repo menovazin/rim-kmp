@@ -9,7 +9,7 @@ import RimLogic
 // are ported verbatim from rim-ios so `ShellReducer` and its tests transfer
 // unchanged. Only the `liveValue` is rewired: it forwards to the shared KMP
 // `ThemeRepository` (resolved via the `themeRepository()` Kotlin accessor
-// exposed by `:logic`) instead of rim-ios's `UserDefaults` implementation
+// exposed by `:core:umbrella`) instead of rim-ios's `UserDefaults` implementation
 // (design.md decision 2). The `ThemeType ↔ RimColorScheme?` adapter maps
 // `DARK → .dark`, `LIGHT → .light`, `SYSTEM → nil` (follow system).
 
@@ -71,7 +71,7 @@ extension ThemeStore {
 
 extension ThemeStore {
     /// Production (live) `ThemeStore` backed by the shared `ThemeRepository`
-    /// (resolved via the SKIE-surfaced `themeRepository()` accessor on `:logic`).
+    /// (resolved via the SKIE-surfaced `themeRepository()` accessor on `:core:umbrella`).
     /// Maps `ThemeType ↔ RimColorScheme?` (`DARK → .dark`, `LIGHT → .light`,
     /// `SYSTEM → nil`). The shared `:data` settings storage (ADR 0006) backs
     /// the theme, so iOS theme persistence is consistent with the CMP-on-iOS

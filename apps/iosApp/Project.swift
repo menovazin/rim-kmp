@@ -2,7 +2,7 @@ import ProjectDescription
 
 // Native iOS entry point for RIM. Hosts a SwiftUI/TCA UI that consumes the
 // logic-only `RimLogic` framework via direct integration: a pre-build
-// run-script phase invokes `./gradlew :logic:embedAndSignAppleFrameworkForXcode`
+// run-script phase invokes `./gradlew :core:umbrella:embedAndSignAppleFrameworkForXcode`
 // (ADR 0008). The native iOS app calls `RimLogicInitializer.shared.doInit()` to start
 // shared Koin DI (ADR 0009 / 0015).
 
@@ -12,7 +12,7 @@ let destinations: Destinations = .iOS
 
 // Path from the generated Xcode project (SRCROOT = iosApp/) up to the Gradle
 // framework output produced by embedAndSignAppleFrameworkForXcode.
-let frameworkSearchPath = "$(SRCROOT)/../../logic/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+let frameworkSearchPath = "$(SRCROOT)/../../core/umbrella/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
 
 let project = Project(
     name: "iosApp",
@@ -47,7 +47,7 @@ let project = Project(
                             export JAVA_HOME="$HOME/.sdkman/candidates/java/current"
                         fi
                     fi
-                    ./gradlew :core:logic:embedAndSignAppleFrameworkForXcode
+                    ./gradlew :core:umbrella:embedAndSignAppleFrameworkForXcode
                     """,
                     name: "Build Kotlin Framework (RimLogic)",
                     basedOnDependencyAnalysis: false
