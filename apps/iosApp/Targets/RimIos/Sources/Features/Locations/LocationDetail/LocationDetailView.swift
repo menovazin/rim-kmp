@@ -24,10 +24,9 @@ public struct LocationDetailView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     heroCard
-                        .padding(.top, RimSpacing.xxl)
 
                     residentsSection
-                        .padding(.top, RimSpacing.xxxl)
+                        .padding(.top, RimSpacing.huge)
                 }
                 .padding(RimSpacing.xxl)
             }
@@ -51,7 +50,6 @@ public struct LocationDetailView: View {
                 size: 40,
                 color: theme.colors.secondary
             )
-            .padding(.top, RimSpacing.xxs)
 
             // Name
             Text(store.location.name)
@@ -90,13 +88,10 @@ public struct LocationDetailView: View {
         .padding(RimSpacing.xxxl)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
-            LinearGradient(
-                colors: [
-                    theme.colors.secondary.opacity(0.15),
-                    theme.colors.surface,
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
+            RimDetailGradient.hero(
+                accent: theme.colors.secondary,
+                surface: theme.colors.surface,
+                background: theme.colors.background
             )
         )
         .clipShape(RoundedRectangle(cornerRadius: RimRadius.image))

@@ -8,7 +8,6 @@ import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,7 +38,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -49,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import com.rim.kmp.domain.entity.Location
 import com.rim.kmp.presentation.theme.rimColors
 import com.rim.kmp.presentation.ui.common.CharacterAvatarCircle
+import com.rim.kmp.presentation.ui.common.rimDetailHeroGradient
 import com.rim.kmp.presentation.util.locationTypeIcon
 
 @Suppress("LongMethod")
@@ -70,6 +69,8 @@ fun LocationDetailScreen(
                 title = {
                     Text(
                         text = location.name,
+                        style = MaterialTheme.typography.titleLarge,
+                        color = rimColors.textPrimary,
                         textAlign = TextAlign.Center,
                     )
                 },
@@ -106,20 +107,19 @@ fun LocationDetailScreen(
                         scale = (scale * zoom).coerceIn(0.5f, 3f)
                     }
                 }
-                .graphicsLayer(scaleX = scale, scaleY = scale),
+                .graphicsLayer(scaleX = scale, scaleY = scale)
+                .padding(16.dp),
         ) {
             // Gradient card with icon and badges
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp)
                     .clip(RoundedCornerShape(16.dp))
                     .background(
-                        Brush.linearGradient(
-                            colors = listOf(
-                                rimColors.secondary.copy(alpha = 0.15f),
-                                rimColors.surface,
-                            ),
+                        rimDetailHeroGradient(
+                            accent = rimColors.secondary,
+                            surface = rimColors.surface,
+                            background = rimColors.background,
                         ),
                     )
                     .padding(20.dp),
@@ -139,7 +139,7 @@ fun LocationDetailScreen(
                         fontWeight = FontWeight.W700,
                     )
                     Spacer(modifier = Modifier.height(8.dp))
-                    Row {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         // Type badge (filled)
                         Box(
                             modifier = Modifier
@@ -154,7 +154,6 @@ fun LocationDetailScreen(
                                 fontWeight = FontWeight.W600,
                             )
                         }
-                        Spacer(modifier = Modifier.size(8.dp))
                         // Dimension badge (outlined)
                         Box(
                             modifier = Modifier
@@ -177,29 +176,29 @@ fun LocationDetailScreen(
                 }
             }
 
+            Spacer(modifier = Modifier.height(24.dp))
+
             // Residents section
-            Column(modifier = Modifier.padding(16.dp)) {
+            Text(
+                text = stringResource(Res.string.section_residents_count, location.residentIds.size),
+                style = MaterialTheme.typography.titleMedium,
+                color = rimColors.primary,
+                fontWeight = FontWeight.W700,
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+            if (location.residentIds.isEmpty()) {
                 Text(
-                    text = stringResource(Res.string.section_residents_count, location.residentIds.size),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = rimColors.primary,
-                    fontWeight = FontWeight.W700,
+                    text = stringResource(Res.string.no_residents),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = rimColors.textSecondary,
                 )
-                Spacer(modifier = Modifier.height(12.dp))
-                if (location.residentIds.isEmpty()) {
-                    Text(
-                        text = stringResource(Res.string.no_residents),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = rimColors.textSecondary,
-                    )
-                } else {
-                    LazyRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        contentPadding = PaddingValues(vertical = 4.dp),
-                    ) {
-                        items(location.residentIds) { residentId ->
-                            CharacterAvatarCircle(characterId = residentId, name = "#$residentId")
-                        }
+            } else {
+                LazyRow(
+                    modifier = Modifier.height(72.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    items(location.residentIds) { residentId ->
+                        CharacterAvatarCircle(characterId = residentId, name = "#$residentId")
                     }
                 }
             }

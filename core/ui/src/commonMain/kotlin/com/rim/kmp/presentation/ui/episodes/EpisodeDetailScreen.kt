@@ -8,7 +8,6 @@ import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -38,7 +37,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -48,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import com.rim.kmp.domain.entity.Episode
 import com.rim.kmp.presentation.theme.rimColors
 import com.rim.kmp.presentation.ui.common.CharacterAvatarCircle
+import com.rim.kmp.presentation.ui.common.rimDetailHeroGradient
 import com.rim.kmp.presentation.util.season
 import com.rim.kmp.presentation.util.episodeNumber
 
@@ -68,6 +67,8 @@ fun EpisodeDetailScreen(
                 title = {
                     Text(
                         text = episode.name,
+                        style = MaterialTheme.typography.titleLarge,
+                        color = rimColors.textPrimary,
                         textAlign = TextAlign.Center,
                     )
                 },
@@ -104,7 +105,8 @@ fun EpisodeDetailScreen(
                         scale = (scale * zoom).coerceIn(0.5f, 3f)
                     }
                 }
-                .graphicsLayer(scaleX = scale, scaleY = scale),
+                .graphicsLayer(scaleX = scale, scaleY = scale)
+                .padding(16.dp),
         ) {
             val s = episode.episodeCode.season
             val e = episode.episodeCode.episodeNumber
@@ -113,20 +115,18 @@ fun EpisodeDetailScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp)
                     .clip(RoundedCornerShape(16.dp))
                     .background(
-                        Brush.linearGradient(
-                            colors = listOf(
-                                rimColors.primary.copy(alpha = 0.15f),
-                                rimColors.surface,
-                            ),
+                        rimDetailHeroGradient(
+                            accent = rimColors.primary,
+                            surface = rimColors.surface,
+                            background = rimColors.background,
                         ),
                     )
                     .padding(20.dp),
             ) {
                 Column {
-                    Row {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         // S01 badge (filled)
                         Box(
                             modifier = Modifier
@@ -141,11 +141,9 @@ fun EpisodeDetailScreen(
                                 fontWeight = FontWeight.W700,
                             )
                         }
-                        Spacer(modifier = Modifier.height(8.dp))
                         // E01 badge (outlined)
                         Box(
                             modifier = Modifier
-                                .padding(start = 8.dp)
                                 .clip(RoundedCornerShape(8.dp))
                                 .border(
                                     width = 1.dp,
@@ -178,29 +176,29 @@ fun EpisodeDetailScreen(
                 }
             }
 
+            Spacer(modifier = Modifier.height(24.dp))
+
             // Characters section
-            Column(modifier = Modifier.padding(16.dp)) {
+            Text(
+                text = stringResource(Res.string.section_characters_count, episode.characterIds.size),
+                style = MaterialTheme.typography.titleMedium,
+                color = rimColors.primary,
+                fontWeight = FontWeight.W700,
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+            if (episode.characterIds.isEmpty()) {
                 Text(
-                    text = stringResource(Res.string.section_characters_count, episode.characterIds.size),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = rimColors.primary,
-                    fontWeight = FontWeight.W700,
+                    text = stringResource(Res.string.no_characters),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = rimColors.textSecondary,
                 )
-                Spacer(modifier = Modifier.height(12.dp))
-                if (episode.characterIds.isEmpty()) {
-                    Text(
-                        text = stringResource(Res.string.no_characters),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = rimColors.textSecondary,
-                    )
-                } else {
-                    LazyRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        contentPadding = PaddingValues(vertical = 4.dp),
-                    ) {
-                        items(episode.characterIds) { characterId ->
-                            CharacterAvatarCircle(characterId = characterId, name = "#$characterId")
-                        }
+            } else {
+                LazyRow(
+                    modifier = Modifier.height(72.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    items(episode.characterIds) { characterId ->
+                        CharacterAvatarCircle(characterId = characterId, name = "#$characterId")
                     }
                 }
             }

@@ -41,6 +41,8 @@ public enum RimTypography {
 
     /// AppBar title override: 18pt, weight 700.
     public static let appBarTitle = RimTextStyle(weight: .bold, size: 18)
+    /// Avatar id/name under `CharacterAvatarCircle`: Flutter bodySmall override fontSize 10.
+    public static let avatarLabel = RimTextStyle(weight: .medium, size: 10, letterSpacing: 0.4)
     /// TabBar label, selected: 16pt, weight 600.
     public static let tabBarLabelSelected = RimTextStyle(weight: .semiBold, size: 16)
     /// TabBar label, unselected: 16pt, weight 400.

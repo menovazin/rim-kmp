@@ -21,12 +21,14 @@ public struct CharacterAvatarCircle: View {
             VStack(spacing: RimSpacing.xxs) {
                 avatarCircle
                 Text(name)
-                    .rimTextStyle(RimTypography.bodySmall)
+                    .rimTextStyle(RimTypography.avatarLabel)
                     .foregroundStyle(theme.colors.textSecondary)
                     .lineLimit(1)
                     .truncationMode(.tail)
-                    .frame(width: 64)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
             }
+            .frame(width: 64)
         } else {
             avatarCircle
         }
